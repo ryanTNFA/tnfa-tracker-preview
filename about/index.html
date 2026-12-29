@@ -11,12 +11,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23cdd4df' d='M1 1h6v6H1zM9 1h6v6H9zM9 9h6v6H9z'/%3E%3Cpath fill='%231f5c9e' d='M1 9h6v6H1z'/%3E%3C/svg%3E">
 <link rel="preload" href="../static/fonts/newsreader-normal-400600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../static/fonts/inter-normal-300700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../static/tracker.css?v=7cb0ee0420">
+<link rel="stylesheet" href="../static/tracker.css?v=d4321d2975">
 <script>try{if(localStorage.getItem("tracker-preview")==="fb014b0b922bd3988b5e42fc017f4ded3590486ba60c627eb68d2005a56c6ddb")document.documentElement.classList.remove("covered")}catch(e){}</script>
-<script src="../static/cover.js?v=7cb0ee0420" defer></script>
-<script src="../static/tracker.js?v=7cb0ee0420" defer></script>
+<script src="../static/cover.js?v=d4321d2975" defer></script>
+<script src="../static/tracker.js?v=d4321d2975" defer></script>
 </head>
-<body data-root="../" data-stamp="7cb0ee0420">
+<body data-root="../" data-stamp="d4321d2975">
 <div id="cover">
 <form data-hash="fb014b0b922bd3988b5e42fc017f4ded3590486ba60c627eb68d2005a56c6ddb">
 <h1>Foreign assistance tracker</h1>
@@ -53,29 +53,118 @@
 <div class="wrap prose">
 <section class="top">
 <h1>How this works, and common questions</h1>
+<nav aria-label="On this page"><ul class="contents">
+<li><a href="#sources">Where the numbers come from</a></li>
+<li><a href="#what-counts">What counts as foreign assistance here</a></li>
+<li><a href="#foreignassistance-gov">How this compares with ForeignAssistance.gov</a></li>
+<li><a href="#matching">How announcements are listed and matched</a></li>
+<li><a href="#ai">What an AI did</a></li>
+<li><a href="#cannot-show">What the records can’t show</a></li>
+<li><a href="#questions">Common questions</a></li>
+<li><a href="#words">Words used here</a></li>
+</ul></nav>
 </section>
-<section>
+<section id="sources">
 <h2>Where the numbers come from</h2>
-<p>What was appropriated, obligated and paid out comes from <a href="https://www.usaspending.gov/">USAspending.gov</a>, where federal agencies must publish their spending. What Congress rescinded comes from the <a href="../unobligated/">laws themselves</a>, because USAspending shows appropriations with rescissions already taken off. What was announced comes from the announcements. The tracker uses three sets of USAspending’s records, and each has its own delay.</p>
+<p>What was appropriated, obligated and disbursed comes from <a href="https://www.usaspending.gov/">USAspending.gov</a>, where federal agencies must publish their spending. What Congress rescinded comes from the <a href="../unobligated/">laws themselves</a>, because USAspending shows appropriations with rescissions already taken off. What was announced comes from the announcements. The tracker uses three sets of USAspending’s records, and each has its own delay.</p>
 <ul class="sources">
-<li><b>Account balances</b> <span>What was appropriated to each account, what it obligated and paid out, and what is unobligated.</span> <small>To <time datetime="2026-09-30">30 September 2026</time></small></li>
+<li><b>Account balances</b> <span>What was appropriated to each account, what it obligated and disbursed, and what is unobligated.</span> <small>To <time datetime="2026-09-30">30 September 2026</time></small></li>
 <li><b>Account reports</b> <span>How much each account put into each award.</span> <small>To <time datetime="2026-09-30">30 September 2026</time></small></li>
 <li><b>Award records</b> <span>Every change to every award, with its date.</span> <small>Contracts to <time datetime="2026-12-23">23 December 2026</time>, grants complete to <time datetime="2026-11-26">26 November 2026</time></small></li>
 </ul>
-<p>Purposes and the countries inside shared awards come from <a href="https://foreignassistance.gov/">ForeignAssistance.gov</a>. This preview is updated by hand; its data was put together on <time datetime="2026-12-29">29 December 2026</time>.</p>
+<p>Purposes, the countries inside shared awards and what was disbursed by country come from <a href="https://foreignassistance.gov/">ForeignAssistance.gov</a>. This preview is updated by hand; its data was put together on <time datetime="2026-12-29">29 December 2026</time>.</p>
 </section>
-<section>
+<section id="what-counts">
 <h2>What counts as foreign assistance here</h2>
-<p><data value="20" data-k="accounts">20</data> accounts: the ones USAID used to run and the State Department runs now, the State Department’s own, such as Global Health Programs and refugee assistance, the Agriculture Department’s Food for Peace, the Millennium Challenge Corporation, the Development Finance Corporation, the Trade and Development Agency, and <data value="1471577301.21" data-k="dues">$1.5B</data> in yearly dues to international organizations. No military or police assistance, and nothing other departments spend abroad from their own budgets. <a href="../look-up/">See all the accounts</a>.</p>
+<p>ForeignAssistance.gov counts what is paid for by the accounts Congress funds to assist other countries, international organizations and other foreign groups. This tracker covers <data value="20" data-k="accounts">20</data> of those accounts: the ones USAID used to run and the State Department runs now, the State Department’s own, such as Global Health Programs and refugee assistance, the Agriculture Department’s Food for Peace, the Millennium Challenge Corporation, the Development Finance Corporation, the Trade and Development Agency, and <data value="1471577301.21" data-k="dues">$1.5B</data> in yearly dues to international organizations. No military or police assistance, and nothing other departments spend abroad from their own budgets. <a href="../look-up/">See all the accounts</a>.</p>
 <p>Some awards are also paid for by accounts outside this tracker, such as the National Institutes of Health’s. Where those paid for most of a change, we leave it out. We also leave out an award with no account reported yet when nearly all awards of its kind were paid from outside.</p>
 </section>
-<section>
+<section class="broad" id="foreignassistance-gov">
+<h2>How this compares with ForeignAssistance.gov</h2>
+<p><a href="https://foreignassistance.gov/">ForeignAssistance.gov</a> is the government’s own site for foreign assistance data. It covers more than 20 agencies, military assistance included, with obligations since 1946 and disbursements since 2001. This tracker covers fewer accounts. It follows that site’s definitions, uses its names for purposes and regions, and takes each award’s purpose and countries from it once they are filed. It then adds three things ForeignAssistance.gov doesn’t have:</p>
+<ul class="plain-list">
+<li><b>More recent records.</b> The latest year ForeignAssistance.gov calls complete is fiscal 2025, in its release of <time datetime="2026-12-02">2 December 2026</time>. Here, account balances run to <time datetime="2026-09-30">30 September 2026</time> and award records to <time datetime="2026-12-24">24 December 2026</time>.</li>
+<li><b>What isn’t being spent.</b> How much is <a href="../unobligated/">unobligated, expired or rescinded, and why</a>.</li>
+<li><b>What was announced.</b> <a href="../announcements/">Each announcement</a>, beside the awards that match it.</li>
+</ul>
+<h3>Why its total is larger</h3>
+<p>For fiscal 2025, ForeignAssistance.gov shows <data value="48312981307.0" data-k="fa:theirs">$48.3B</data> obligated and this tracker shows <data value="27148338514.03" data-k="fa:ours">$27.1B</data>. The accounts left out here explain why its total is larger. The other differences are smaller, and they go the other way.</p>
+<ul class="bridge">
+<li><span class="name">ForeignAssistance.gov</span><span class="track"><span class="ink" style="left:0.0%;width:100.0%"></span></span><b><data value="48312981307.0" data-k="fa:step:theirs">$48.3B</data></b></li>
+<li><span class="name">Accounts this tracker leaves out <small><data value="58" data-k="fa:outside:accounts">58</data> accounts, such as Foreign Military Financing. <data value="0.7284778562314559" data-k="fa:outside:security">73%</data> of the money is for peace and security.</small></span><span class="track"><span class="soft" style="left:47.6%;width:52.4%"></span></span><b><data value="-25316161966.0" data-k="fa:step:outside">−$25.3B</data></b></li>
+<li><span class="name">What came back from earlier years <small>It takes this off what was obligated. Here it is shown apart, as de-obligated.</small></span><span class="track"><span class="soft" style="left:47.6%;width:2.389%"></span></span><b>+<data value="1154431063.05" data-k="fa:step:came_back">$1.2B</data></b></li>
+<li><span class="name">Dues to international organizations <small>Its data doesn’t hold the account that pays them.</small></span><span class="track"><span class="soft" style="left:49.989%;width:1.57%"></span></span><b>+<data value="758283214.46" data-k="fa:step:apart">$758.3M</data></b></li>
+<li><span class="name">The Development Finance Corporation <small>It reports only the corporation’s technical assistance.</small></span><span class="track"><span class="soft" style="left:51.559%;width:1.232%"></span></span><b>+<data value="595281220.86" data-k="fa:step:dfc">$595.3M</data></b></li>
+<li><span class="name">Differences we can’t explain <small>In some accounts this tracker’s amount is larger, in others smaller.</small></span><span class="track"><span class="soft" style="left:52.791%;width:3.402%"></span></span><b>+<data value="1643523674.66" data-k="fa:step:rest">$1.6B</data></b></li>
+<li><span class="name">This tracker</span><span class="track"><span class="ink" style="left:0.0%;width:56.193%"></span></span><b><data value="27148338514.03" data-k="fa:step:ours">$27.1B</data></b></li>
+</ul>
+<details class="numbers">
+<summary>Compare them account by account</summary>
+<p class="note">Fiscal 2025. Obligations here are after what came back from earlier years, as in ForeignAssistance.gov’s data. The two sources agree to within a tenth of 1% for two accounts, the Millennium Challenge Corporation and International Organizations and Programs. We don’t know yet why the others differ.</p>
+<div class="table stack labeled four"><table role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader">Account, and its name there</th><th role="columnheader" class="n">Obligated here</th><th role="columnheader" class="n">Obligated there</th><th role="columnheader" class="n">Disbursed here</th><th role="columnheader" class="n">Disbursed there</th></tr></thead>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader"><a href="../account/global-health-programs/">Global Health Programs</a> <small>Department of State, Global Health Programs</small></th><td role="cell" class="n" data-h="Obligated here"><data value="7274308724.27" data-k="fa:net:global-health-programs">$7.3B</data></td><td role="cell" class="n" data-h="Obligated there"><data value="7338355169.0" data-k="fa:theirs:global-health-programs">$7.3B</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="7752389936.59" data-k="fa:paid:global-health-programs">$7.8B</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="9355192084.0" data-k="fa:theirs_paid:global-health-programs">$9.4B</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/economic-support-fund/">Economic Support Fund</a> <small>Economic Support Fund</small></th><td role="cell" class="n" data-h="Obligated here"><data value="6997162618.57" data-k="fa:net:economic-support-fund">$7.0B</data></td><td role="cell" class="n" data-h="Obligated there"><data value="5625602522.0" data-k="fa:theirs:economic-support-fund">$5.6B</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="9202118225.55" data-k="fa:paid:economic-support-fund">$9.2B</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="7604488333.0" data-k="fa:theirs_paid:economic-support-fund">$7.6B</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/migration-and-refugee-assistance/">Migration and Refugee Assistance</a> <small>Department of  State, Migration and Refugee Assistance</small></th><td role="cell" class="n" data-h="Obligated here"><data value="2823401687.97" data-k="fa:net:migration-and-refugee-assistance">$2.8B</data></td><td role="cell" class="n" data-h="Obligated there"><data value="2176838762.0" data-k="fa:theirs:migration-and-refugee-assistance">$2.2B</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="3186732502.16" data-k="fa:paid:migration-and-refugee-assistance">$3.2B</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="2686597958.0" data-k="fa:theirs_paid:migration-and-refugee-assistance">$2.7B</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/international-disaster-assistance/">International Disaster Assistance</a> <small>Agency for International Development, International Disaster Assistance</small></th><td role="cell" class="n" data-h="Obligated here"><data value="2511689202.33" data-k="fa:net:international-disaster-assistance">$2.5B</data></td><td role="cell" class="n" data-h="Obligated there"><data value="2495434165.0" data-k="fa:theirs:international-disaster-assistance">$2.5B</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="5767974331.16" data-k="fa:paid:international-disaster-assistance">$5.8B</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="5260598562.0" data-k="fa:theirs_paid:international-disaster-assistance">$5.3B</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/assistance-for-europe-eurasia-and-central-asia/">Assistance for Europe, Eurasia and Central Asia</a> <small>Assistance for Europe, Eurasia and Central Asia (AEECA)</small></th><td role="cell" class="n" data-h="Obligated here"><data value="1826802777.38" data-k="fa:net:assistance-for-europe-eurasia-and-central-asia">$1.8B</data></td><td role="cell" class="n" data-h="Obligated there"><data value="1038524102.0" data-k="fa:theirs:assistance-for-europe-eurasia-and-central-asia">$1.0B</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="739378154.54" data-k="fa:paid:assistance-for-europe-eurasia-and-central-asia">$739.4M</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="731061721.0" data-k="fa:theirs_paid:assistance-for-europe-eurasia-and-central-asia">$731.1M</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/food-for-peace/">Food for Peace</a> <small>Public Law 480 Title II Grants</small></th><td role="cell" class="n" data-h="Obligated here"><data value="984298036.23" data-k="fa:net:food-for-peace">$984.3M</data></td><td role="cell" class="n" data-h="Obligated there"><data value="1371420395.0" data-k="fa:theirs:food-for-peace">$1.4B</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="1693853376.0" data-k="fa:paid:food-for-peace">$1.7B</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="1461935625.0" data-k="fa:theirs_paid:food-for-peace">$1.5B</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/hiv-aids-working-capital-fund/">HIV/AIDS Working Capital Fund</a> <small>Agency for International Development, HIV/AIDS Working Capital Fund</small></th><td role="cell" class="n" data-h="Obligated here"><data value="951706103.3" data-k="fa:net:hiv-aids-working-capital-fund">$951.7M</data></td><td role="cell" class="n" data-h="Obligated there"><data value="1008613246.0" data-k="fa:theirs:hiv-aids-working-capital-fund">$1.0B</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="740432938.02" data-k="fa:paid:hiv-aids-working-capital-fund">$740.4M</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="741542233.0" data-k="fa:theirs_paid:hiv-aids-working-capital-fund">$741.5M</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/development-assistance/">Development Assistance</a> <small>Agency for International Development, Development Assistance</small></th><td role="cell" class="n" data-h="Obligated here"><data value="703829511.75" data-k="fa:net:development-assistance">$703.8M</data></td><td role="cell" class="n" data-h="Obligated there"><data value="1376677563.0" data-k="fa:theirs:development-assistance">$1.4B</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="2574144846.74" data-k="fa:paid:development-assistance">$2.6B</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="2569559187.0" data-k="fa:theirs_paid:development-assistance">$2.6B</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/dfc-program-account/">DFC Program Account</a> <small>United States International Development Finance Corporation, Program Account</small></th><td role="cell" class="n" data-h="Obligated here"><data value="619569644.86" data-k="fa:net:dfc-program-account">$619.6M</data></td><td role="cell" class="n" data-h="Obligated there"><data value="24288424.0" data-k="fa:theirs:dfc-program-account">$24.3M</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="637157473.15" data-k="fa:paid:dfc-program-account">$637.2M</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="13462578.0" data-k="fa:theirs_paid:dfc-program-account">$13.5M</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/millennium-challenge-corporation/">Millennium Challenge Corporation</a> <small>Millennium Challenge Corporation, Expenses</small></th><td role="cell" class="n" data-h="Obligated here"><data value="444983807.56" data-k="fa:net:millennium-challenge-corporation">$445.0M</data></td><td role="cell" class="n" data-h="Obligated there"><data value="445050074.0" data-k="fa:theirs:millennium-challenge-corporation">$445.1M</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="779815198.14" data-k="fa:paid:millennium-challenge-corporation">$779.8M</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="779815207.0" data-k="fa:theirs_paid:millennium-challenge-corporation">$779.8M</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/us-trade-and-development-agency/">U.S. Trade and Development Agency</a> <small>Trade and Development Agency</small></th><td role="cell" class="n" data-h="Obligated here"><data value="38115164.11" data-k="fa:net:us-trade-and-development-agency">$38.1M</data></td><td role="cell" class="n" data-h="Obligated there"><data value="18778937.0" data-k="fa:theirs:us-trade-and-development-agency">$18.8M</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="72697472.46" data-k="fa:paid:us-trade-and-development-agency">$72.7M</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="35814721.0" data-k="fa:theirs_paid:us-trade-and-development-agency">$35.8M</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/transition-initiatives/">Transition Initiatives</a> <small>Agency for International Development, International Assistance Program, Transition Initiatives</small></th><td role="cell" class="n" data-h="Obligated here"><data value="37387346.88" data-k="fa:net:transition-initiatives">$37.4M</data></td><td role="cell" class="n" data-h="Obligated there"><data value="38167276.0" data-k="fa:theirs:transition-initiatives">$38.2M</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="92584636.84" data-k="fa:paid:transition-initiatives">$92.6M</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="81567875.0" data-k="fa:theirs_paid:transition-initiatives">$81.6M</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/democracy-fund/">Democracy Fund</a> <small>Department of State, Democracy Fund</small></th><td role="cell" class="n" data-h="Obligated here"><data value="15582419.23" data-k="fa:net:democracy-fund">$15.6M</data></td><td role="cell" class="n" data-h="Obligated there"><data value="34892567.0" data-k="fa:theirs:democracy-fund">$34.9M</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="186172531.05" data-k="fa:paid:democracy-fund">$186.2M</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="188009512.0" data-k="fa:theirs_paid:democracy-fund">$188.0M</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/child-survival-and-health/">Child Survival and Health</a> <small>Agency for International Development, Child Survival and Health Programs Fund</small></th><td role="cell" class="n" data-h="Obligated here"><data value="6813474.09" data-k="fa:net:child-survival-and-health">$6.8M</data></td><td role="cell" class="n" data-h="Obligated there"><data value="4212959.0" data-k="fa:theirs:child-survival-and-health">$4.2M</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="598789.59" data-k="fa:paid:child-survival-and-health">$0.6M</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="586944.0" data-k="fa:theirs_paid:child-survival-and-health">$0.6M</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/international-organizations-and-programs/">International Organizations and Programs</a> <small>Department of State, International Organizations and Programs</small></th><td role="cell" class="n" data-h="Obligated here"><data value="0.0" data-k="fa:net:international-organizations-and-programs">none</data></td><td role="cell" class="n" data-h="Obligated there"><data value="0.0" data-k="fa:theirs:international-organizations-and-programs">none</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="430458010.0" data-k="fa:paid:international-organizations-and-programs">$430.5M</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="430458050.0" data-k="fa:theirs_paid:international-organizations-and-programs">$430.5M</data></td></tr>
+<tr role="row"><th role="rowheader"><a href="../account/global-hiv-aids-initiative/">Global HIV/AIDS Initiative</a> <small>Department of State, Global HIV/AIDs Initiative</small></th><td role="cell" class="n" data-h="Obligated here"><data value="-26282.01" data-k="fa:net:global-hiv-aids-initiative">−$26,282</data></td><td role="cell" class="n" data-h="Obligated there"><data value="-36820.0" data-k="fa:theirs:global-hiv-aids-initiative">−$36,820</data></td><td role="cell" class="n" data-h="Disbursed here"><data value="34023.26" data-k="fa:paid:global-hiv-aids-initiative">$34,023</data></td><td role="cell" class="n" data-h="Disbursed there"><data value="1430.0" data-k="fa:theirs_paid:global-hiv-aids-initiative">$1,430</data></td></tr>
+</tbody>
+</table></div>
+<p class="note">Not in its data: <a href="../account/dfc-equity-investments/">DFC Equity Investments</a>, <a href="../account/dues-to-international-organizations/">Dues to international organizations</a>, <a href="../account/international-humanitarian-assistance/">International Humanitarian Assistance</a> and <a href="../account/national-security-investment-programs/">National Security Investment Programs</a>. Three of them first held money in fiscal 2026, and its data for that year is incomplete.</p>
+</details>
+<details class="numbers">
+<summary>See the largest accounts left out here</summary>
+<p class="note">Obligated in fiscal 2025, under ForeignAssistance.gov’s names.</p>
+<ul class="index"><li><span class="name">Department of Defense, Operation and Maintenance, Defense-Wide</span> <b><data value="8255635420.0" data-k="fa:left_out:97x0100">$8.3B</data></b></li>
+<li><span class="name">Foreign Military Financing Program</span> <b><data value="4484146461.0" data-k="fa:left_out:11x1082">$4.5B</data></b></li>
+<li><span class="name">Presidential Drawdown Authority</span> <b><data value="4436010882.0" data-k="fa:left_out:97xDPDA">$4.4B</data></b></li>
+<li><span class="name">Agency for International Development, Operating Expenses</span> <b><data value="1455079097.0" data-k="fa:left_out:72x1000">$1.5B</data></b></li>
+<li><span class="name">International Development Association</span> <b><data value="1380256000.0" data-k="fa:left_out:20x0073">$1.4B</data></b></li>
+<li><span class="name">International Narcotics Control and Law Enforcement</span> <b><data value="819377409.0" data-k="fa:left_out:11x1022">$819.4M</data></b></li>
+<li><span class="name">Department of Interior, Compact of Free Association, Insular Affairs</span> <b><data value="786289168.0" data-k="fa:left_out:14x0415">$786.3M</data></b></li>
+<li><span class="name">Nonproliferation, Anti-Terrorism, Demining and Related Programs</span> <b><data value="710120043.0" data-k="fa:left_out:11x1075">$710.1M</data></b></li>
+<li><span class="name">Sovereign Credit Program Account</span> <b><data value="535245137.0" data-k="fa:left_out:72x1560">$535.2M</data></b></li>
+<li><span class="name">Peace Corps</span> <b><data value="424748372.0" data-k="fa:left_out:11x0100">$424.7M</data></b></li>
+</ul>
+</details>
+<h3>What this tracker does differently</h3>
+<p>Where it can, it does as ForeignAssistance.gov does. Here is where it doesn’t, and why.</p>
+<div class="table stack labeled departures"><table role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader"><span class="vh">Subject</span></th><th role="columnheader">ForeignAssistance.gov</th><th role="columnheader">This tracker</th><th role="columnheader">Why</th></tr></thead>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader">Which accounts count</th><td role="cell" data-h="There">Foreign assistance from more than 20 agencies, military assistance included.</td><td role="cell" data-h="Here"><data value="20" data-k="accounts">20</data> accounts, and no military or police assistance.</td><td role="cell" data-h="Why">The tracker follows health, humanitarian and development assistance: what USAID used to run and the State Department runs now, and a few agencies that do similar work.</td></tr>
+<tr role="row"><th role="rowheader">Dues to international organizations</th><td role="cell" data-h="There">Its definition covers contributions to international organizations, but its data doesn’t hold the account that pays yearly dues.</td><td role="cell" data-h="Here">Included.</td><td role="cell" data-h="Why">We follow its definition, and say how much the dues come to.</td></tr>
+<tr role="row"><th role="rowheader">What came back from earlier years</th><td role="cell" data-h="There">Taken off what was obligated, so each year has one net amount.</td><td role="cell" data-h="Here">Shown apart, as de-obligated.</td><td role="cell" data-h="Why">One net amount would hide both how much was awarded in a year and how much was canceled.</td></tr>
+<tr role="row"><th role="rowheader">The Development Finance Corporation</th><td role="cell" data-h="There">Only its technical assistance.</td><td role="cell" data-h="Here">Everything its two accounts obligate, such as the cost of making loans and of running the agency. The size of a loan or an insurance policy is never counted.</td><td role="cell" data-h="Why">Loans and investments are most of its work.</td></tr>
+<tr role="row"><th role="rowheader">An award’s country and purpose</th><td role="cell" data-h="There">Filed by the agencies, some months after the award.</td><td role="cell" data-h="Here">The same, once it has filed the award, except one award whose own record and description name Cuba. Until then, an award counts at the place in its own record or where an AI read the work to be, and the pages say so.</td><td role="cell" data-h="Why">Its releases run months behind the award records.</td></tr>
+<tr role="row"><th role="rowheader">A country’s total</th><td role="cell" data-h="There">Everything filed for the country, after what came back.</td><td role="cell" data-h="Here">New obligations to awards. In fiscal 2026, <data value="0.5870546101206777" data-k="traced">59%</data> of all obligations could be tied to an award.</td><td role="cell" data-h="Why">USAspending.gov gives a country only for awards.</td></tr>
+<tr role="row"><th role="rowheader">Money for no single country</th><td role="cell" data-h="There">Filed under “World” or a region, such as “Sub-Saharan Africa Region”.</td><td role="cell" data-h="Here">On one page, Worldwide or regional. There, what was disbursed is listed by ForeignAssistance.gov’s regions.</td><td role="cell" data-h="Why">Until it files an award, the award’s record doesn’t name a region.</td></tr>
+<tr role="row"><th role="rowheader">What was appropriated</th><td role="cell" data-h="There">Budget figures from the agencies. For the State Department and USAID they stop at fiscal 2022.</td><td role="cell" data-h="Here">Each account’s balance on USAspending.gov, to <time datetime="2026-09-30">30 September 2026</time>.</td><td role="cell" data-h="Why">It is newer, and it can be compared with what was obligated.</td></tr>
+<tr role="row"><th role="rowheader">Names of accounts and partners</th><td role="cell" data-h="There">Official names, such as “Agency for International Development, Development Assistance”, and “implementing partner”.</td><td role="cell" data-h="Here">Short ones: Development Assistance, partner.</td><td role="cell" data-h="Why">They are easier to read.</td></tr>
+<tr role="row"><th role="rowheader">Names of purposes</th><td role="cell" data-h="There">Its glossary and its data name two of them differently: Economic Growth in one is Economic Development in the other, and Program Development and Oversight is Program Support.</td><td role="cell" data-h="Here">The names in its data.</td><td role="cell" data-h="Why">The amounts come from the data.</td></tr>
+<tr role="row"><th role="rowheader">Names of countries</th><td role="cell" data-h="There">China (P.R.C.); Kiribati, Republic of; Micronesia, Federated States of; Congo; Slovak Republic; Korea, Republic of; St. Vincent and Grenadines; Sudan (former).</td><td role="cell" data-h="Here">China; Kiribati; Micronesia; Republic of the Congo; Slovakia; South Korea; St. Vincent and the Grenadines; Sudan.</td><td role="cell" data-h="Why">They are the names most people use. Search finds both.</td></tr>
+</tbody>
+</table></div>
+<h3>Can what was appropriated be compared with what was obligated?</h3>
+<p>ForeignAssistance.gov says its own figures for the two can’t be: they come from different agencies and systems, and later changes, such as rescissions, aren’t put back into its budget figures. This tracker compares them from a single record, each account’s balance on USAspending.gov. There, what was appropriated is after rescissions, and what was obligated and what is unobligated add up to what was available.</p>
+</section>
+<section id="matching">
 <h2>How announcements are listed and matched</h2>
 <p>The New Foreign Assistance keeps a list of announcements by hand, mostly from State Department releases. Each entry keeps the announced amount in its own words, and those amounts are never added up, because some cover several years and some repeat each other.</p>
 <p>For entries that name a recipient, rules compare the recipient, amount, country and date with the award records. An AI then reviews every possible match and says whether it holds. An entry is “awarded” when its awards hold at least 80% of the announced amount, and “partly awarded” below that. No person has checked the matches yet.</p>
 <p>A country’s page lists the entries that name it in their title or in the list’s country field, and a few we added because their text is about it. A passing mention can be missing there.</p>
 </section>
-<section>
+<section id="ai">
 <h2>What an AI did</h2>
 <p>Four things to the data. Pages say so where they show it, and no person has checked its choices yet.</p>
 <ul class="plain-list">
@@ -86,10 +175,10 @@
 </ul>
 <p>No AI wrote, changed or estimated an amount.</p>
 </section>
-<section>
+<section id="cannot-show">
 <h2>What the records can’t show</h2>
 <ul class="plain-list">
-<li><b>Payments, award by award.</b> The tracker shows what each account has paid out, and not yet what each award has.</li>
+<li><b>Payments, award by award.</b> The tracker shows what each account disbursed, and what ForeignAssistance.gov says was disbursed in each country, but not yet what each award was paid.</li>
 <li><b>Why money is unobligated.</b> The records give amounts and deadlines. <a href="../unobligated/">What they show, and what others say about the reasons</a>.</li>
 <li><b>Who receives the money in the end.</b> A partner often passes part of an award on to others.</li>
 <li><b>Which awards carry out which agreement.</b> The government doesn’t link its health agreements to awards.</li>
@@ -97,7 +186,7 @@
 <li><b>Whether a program worked.</b></li>
 </ul>
 </section>
-<section>
+<section id="questions">
 <h2>Common questions</h2>
 <h3 id="one-percent">Isn’t foreign assistance 1% of the budget?</h3>
 <p>It has been, counted more widely. The <a href="https://www.pewresearch.org/short-reads/2025/02/06/what-the-data-says-about-us-foreign-aid/">Pew Research Center</a> put it at 1.2% of what the government spent in fiscal 2023. That counts every agency that spends money abroad, and some military aid. This tracker covers <data value="20" data-k="accounts">20</data> accounts and no military assistance, and those accounts obligated <data value="30621321138.36" data-k="obligated">$30.6B</data> in fiscal 2026, compared with <data value="47327328383.6" data-k="obligated:first">$47.3B</data> in fiscal 2024.</p>
@@ -108,7 +197,7 @@
 <h3>Why does an award show two amounts?</h3>
 <p>Agencies report award amounts in two places: the award’s own record, and the reports of the accounts that pay for it. The two can differ in timing, and sometimes in what they count. We show both, with their dates.</p>
 <h3>Do the two records agree?</h3>
-<p>Mostly. Yearly totals here come from account reports. For <data value="0.06960663852688107" data-k="unconfirmed">7%</data> of fiscal 2026’s new obligations, the award’s own record shows nothing added that year. Most of it is in older USAID awards, and the records don’t say why. Yearly totals also count <data value="2" data-k="renumbered">two</data> awards, worth <data value="56666660.0" data-k="renumbered:amount">$56.7M</data>, that only moved to a new number: the account reports show what the new number gained, and not what the old one lost.</p>
+<p>Mostly. Yearly totals here come from account reports. For <data value="0.06960663852688104" data-k="unconfirmed">7%</data> of fiscal 2026’s new obligations, the award’s own record shows nothing added that year. Most of it is in older USAID awards, and the records don’t say why. Yearly totals also count <data value="2" data-k="renumbered">two</data> awards, worth <data value="56666660.0" data-k="renumbered:amount">$56.7M</data>, that only moved to a new number: the account reports show what the new number gained, and not what the old one lost.</p>
 <h3>Why is the government’s total so large?</h3>
 <p>It counts payments from one government fund to another, so it is larger than the roughly $7 trillion people usually hear.</p>
 <h3>Is rescinded money the same as unobligated money?</h3>
@@ -118,10 +207,10 @@
 <h3>I found a mistake. What now?</h3>
 <p>Write to <a href="mailto:contact@thenewforeignassistance.org">contact@thenewforeignassistance.org</a> with the page’s address. If the mistake is in the government’s record, we can’t change it, but we can say so.</p>
 </section>
-<section>
+<section id="words">
 <h2>Words used here</h2>
 <dl><dt>Account not reported yet</dt><dd>The award is public, but the agency hasn’t said which account pays for it. It may turn out to be an account outside this tracker. Until we know, the totals for a full year leave it out.</dd>
-<dt>Appropriated</dt><dd>Approved by Congress for the fiscal year. Money Congress rescinded that year is already taken off, and money moved from one account to another counts where it ended up.</dd>
+<dt>Appropriated</dt><dd>What a law allowed agencies to obligate for the fiscal year. It doesn’t all have to be obligated or paid in that year. Money Congress rescinded that year is already taken off, and money moved from one account to another counts where it ended up.</dd>
 <dt>Available</dt><dd>Everything agencies could obligate during the year: new appropriations, money carried over from earlier years that hadn’t expired, and other money such as fees and repayments.</dd>
 <dt>Awarded</dt><dd>We found the award, or awards, and they hold at least 80% of the announced amount.</dd>
 <dt>Being checked</dt><dd>An AI found an award that may belong to this entry and wasn’t sure. A person has to decide.</dd>
@@ -129,23 +218,24 @@
 <dt>Carried over</dt><dd>Money from earlier years that was still on an account’s books when the year began, and money that came back from earlier years’ awards since.</dd>
 <dt>Continuing</dt><dd>A change to an award that already existed.</dd>
 <dt>Cover ended</dt><dd>Insurance that ended or shrank. No money was de-obligated.</dd>
-<dt>De-obligated</dt><dd>Removed from an award after it was committed, for example because the work ended early or cost less. Yearly totals come from account reports, which can differ from an award’s own record.</dd>
+<dt>De-obligated</dt><dd>Canceled or reduced after it was obligated, for example because the work ended early or cost less. If it hasn’t expired, it can be obligated again. Yearly totals come from account reports, which can differ from an award’s own record.</dd>
+<dt>Disbursed</dt><dd>Paid, in cash or its equivalent, to settle obligations. USAspending.gov calls this outlays. A payment often follows the obligation it pays for by months or years, so a year’s disbursements and its obligations differ.</dd>
 <dt>Doesn’t expire</dt><dd>Congress made this money available until it is used. Officials call it no-year money.</dd>
 <dt>Expired</dt><dd>The deadline for obligating this money has passed. It can’t pay for new awards. For five more years it can adjust old ones, and then what remains is canceled.</dd>
 <dt>Fiscal 2026</dt><dd>The government’s year, from 1 October 2025 to 30 September 2026.</dd>
 <dt>How awards are matched</dt><dd>Rules compare each announcement’s recipient, amount, country and date with the award records. An AI then reviews every possible match. No person has checked the matches yet.</dd>
 <dt>Insurance</dt><dd>Cover the Development Finance Corporation provides against losses abroad. The amount is the size of the cover, not money spent.</dd>
 <dt>Moved from USAID</dt><dd>The State Department took over an award USAID had signed and gave it a new number. The old number goes down by the same amount. We count neither side: nothing new was obligated, and nothing was de-obligated.</dd>
+<dt>Multi-sector</dt><dd>ForeignAssistance.gov’s name for assistance that isn’t for one purpose alone. In the accounts here, most of it is dues and other contributions to international organizations.</dd>
 <dt>New</dt><dd>The first entry for this award in federal records.</dd>
 <dt>New number</dt><dd>The agency closed one award and signed another for the same work and the same amount. We count neither side.</dd>
 <dt>Newly obligated</dt><dd>The total for awards that gained money during the year, from account reports. An award’s own record can show a different amount or date.</dd>
 <dt>No award found yet</dt><dd>No award in the records matches this entry. Some take weeks to appear.</dd>
-<dt>Obligated</dt><dd>Legally committed, for example in a grant or a contract. An obligation is a commitment to pay, not a payment.</dd>
+<dt>Obligated</dt><dd>Committed in a binding agreement, such as a grant or a contract, that will lead to payments now or later. What came back from earlier years’ agreements isn’t taken off. It is shown apart, as de-obligated.</dd>
 <dt>Other money</dt><dd>Fees, repayments and payments from other accounts.</dd>
 <dt>Other news</dt><dd>A vote, a ruling, a report, a plan or a partnership. The list files it as a milestone, so we don’t look for an award.</dd>
-<dt>Paid out</dt><dd>Cash that has left the Treasury. Officials call this outlays. A payment often follows the obligation it pays for by months or years, so a year’s payments and its obligations differ.</dd>
 <dt>Partly awarded</dt><dd>We found awards for this entry, and they hold less than 80% of the announced amount so far.</dd>
-<dt>Partner</dt><dd>The organization an award goes to first. What it passes on to others isn’t shown.</dd>
+<dt>Partner</dt><dd>The organization that receives an award from the agency to carry out the work. ForeignAssistance.gov calls it the implementing partner. What it passes on to others isn’t shown.</dd>
 <dt>Placed by AI</dt><dd>A record names one place for each award, often the partner’s office. An AI read the descriptions of awards of $100,000 or more that the government hasn’t split yet. It counts work in several countries, or in none it names, as “worldwide or regional”, and work in one other country there. No person has checked its choices yet.</dd>
 <dt>Pocket rescission</dt><dd>A request to Congress to cancel money, sent so close to the money’s deadline that it expires before Congress has to act. The Government Accountability Office says the law doesn’t allow this. The White House says it does.</dd>
 <dt>Possible match</dt><dd>An award that may belong to this entry. The match isn’t confirmed, so the entry’s label doesn’t count it.</dd>
@@ -160,13 +250,15 @@
 <dt>Unobligated</dt><dd>Not obligated on the date shown. Officials call this the unobligated balance. It includes expired money, which can’t pay for new awards.</dd>
 <dt>Why $11.2 trillion?</dt><dd>It counts payments from one government fund to another, so it is larger than the roughly $7 trillion people usually hear.</dd>
 <dt>Why two amounts?</dt><dd>Agencies report award amounts in two places: the award’s own record, and the reports of the accounts that pay for it. The two can differ in timing, and sometimes in what they count. We show both, with their dates.</dd>
+<dt>Worldwide or regional</dt><dd>Assistance for no single country. ForeignAssistance.gov files it under the smallest region that covers it, or under “World”.</dd>
 </dl>
 </section>
 </div>
 </main>
 <footer>
 <div class="wrap">
-<p>What was appropriated, obligated and paid out comes from <a href="https://www.usaspending.gov/">USAspending.gov</a>, the government’s own record of its spending. What was announced comes from the announcements. Contracts run to <time datetime="2026-12-23">23 December 2026</time>, grants are complete to <time datetime="2026-11-26">26 November 2026</time>, and account balances run to <time datetime="2026-09-30">30 September 2026</time>.</p>
+<p>What was appropriated, obligated and disbursed comes from <a href="https://www.usaspending.gov/">USAspending.gov</a>, the government’s own record of its spending. What was announced comes from the announcements. Contracts run to <time datetime="2026-12-23">23 December 2026</time>, grants are complete to <time datetime="2026-11-26">26 November 2026</time>, and account balances run to <time datetime="2026-09-30">30 September 2026</time>.</p>
+<p>What was disbursed by country comes from <a href="https://foreignassistance.gov/">ForeignAssistance.gov</a>, and definitions and purposes follow it. <a href="../about/#foreignassistance-gov">How the two compare</a>.</p>
 <p><a href="../about/">How this works, and common questions</a>. Found a mistake? Write to <a href="mailto:contact@thenewforeignassistance.org">contact@thenewforeignassistance.org</a>.</p>
 </div>
 </footer>

@@ -345,10 +345,20 @@ polyline { fill: none; stroke: var(--later); stroke-width: 2.5; vector-effect: n
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 12px }
 .cards a { display: block; height: 100%; padding: 14px 18px 17px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); text-decoration: none } .cards a:hover { border-color: var(--link); background: #f6f9fd }
 .cards b { display: block; font-size: 26px; line-height: 1.25; letter-spacing: -.4px } .cards span { color: var(--muted) }
-.prose { padding-bottom: 44px } .prose section:not(.top) { max-width: 72ch } .prose section p { margin-top: 8px } .prose h3 { margin-top: 18px; font-size: 16px } .prose h3 + p { margin-top: 3px }
+.prose { padding-bottom: 44px } .contents { display: flex; flex-wrap: wrap; gap: 0 24px; max-width: 900px; margin-top: 10px } .contents a { display: inline-block; padding: 4px 0 } .prose section:not(.top) { max-width: 72ch } .prose section p { margin-top: 8px } .prose h3 { margin-top: 18px; font-size: 16px } .prose h3 + p { margin-top: 3px }
 .sources { margin-top: 12px } .sources li { display: grid; grid-template-columns: 160px minmax(0, 1fr); padding: 9px 0; border-top: 1px solid var(--rule) } .sources small { grid-column: 2 }
 .plain-list { margin-top: 8px } .plain-list li { padding: 4px 0 4px 18px; text-indent: -18px } .plain-list li::before { content: "•"; display: inline-block; width: 18px; text-indent: 0; color: var(--muted) }
 dt { margin-top: 13px; font-weight: 600 } dd { color: var(--muted) }
+
+/* ForeignAssistance.gov's own figures, apart from the rest, and how its total compares */
+.prose section.broad { max-width: none } .broad > p, .broad > h3, .broad > .plain-list, .broad > details > .note { max-width: 72ch } .broad details .index { max-width: 640px }
+.bridge { max-width: 900px; margin: 12px 0 6px } .bridge li { display: grid; grid-template-columns: 372px minmax(0, 1fr) 82px; align-items: center; padding: 6px 0 }
+.bridge .name { padding-right: 20px } .bridge .name small { display: block; line-height: 1.35 } .bridge b { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+.bridge .track { position: relative; height: 17px } .bridge .track span { position: absolute; top: 0; border-radius: 3px }
+.labeled { margin-top: 8px } .labeled th small { display: block }
+.departures { margin-top: 10px } .departures table { width: 100%; table-layout: fixed } .departures th, .departures td { vertical-align: top } .departures thead th:first-child { width: 17% } .departures tbody th { font-weight: 600 }
+.covers + .fa-gov { padding-top: 34px; padding-bottom: 44px } .fa-gov > p, .fa-gov details > .note { max-width: 78ch } .fa-gov > p:not(.note) { margin-top: 8px }
+.fa-years { max-width: 640px } .fa-years li { grid-template-columns: 104px minmax(0, 1fr) 82px } .fa-places { max-width: 860px } .fa-places li { grid-template-columns: 300px minmax(0, 1fr) 82px 82px }
 
 /* what the page covers, and the foot */
 .covers { margin-top: 40px; padding: 18px 0 20px; background: var(--strip); border-top: 1px solid var(--rule); color: var(--muted) }
@@ -404,6 +414,10 @@ footer p + p { margin-top: 4px }
   .heads { display: none } .entry > summary { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 13px 0 } .entry .name { order: -1; flex: 1 1 100% } .entry .result:empty { display: none } .entry .result small { display: inline }
   .opened { grid-template-columns: minmax(0, 1fr) } .filters label { display: flex; flex: 1 1 100%; justify-content: space-between; align-items: center } .filters select { width: 68%; max-width: none; height: 44px }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 10px } .cards a { display: flex; align-items: baseline; gap: 12px; padding: 11px 16px } .cards b { flex: 0 0 96px; font-size: 21px }
+  .bridge li, .fa-years li { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 14px; padding: 8px 0 } .bridge .name { padding: 0 } .bridge .track { height: 11px } .fa-places li { grid-template-columns: minmax(0, 1fr) auto auto }
+  .labeled tr { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 12px } .labeled.four tr { grid-template-columns: repeat(2, minmax(0, 1fr)) } .labeled.departures tr { grid-template-columns: minmax(0, 1fr) }
+  .labeled tr > th { grid-column: 1 / -1 } .labeled tr > td, .labeled tr > td.n:last-child { grid-area: auto; color: var(--ink); font-size: 15px; text-align: left } .labeled td::before { content: attr(data-h); display: block; color: var(--muted); font-size: 13px }
+  .labeled.departures td::before { display: inline; content: attr(data-h) ": "; font-size: 15px }
   .sources li { grid-template-columns: minmax(0, 1fr) } .sources small { grid-column: 1 } .adds li { grid-template-columns: 96px minmax(0, 1fr) auto } .dated li { grid-template-columns: 148px minmax(0, 1fr) auto }
   .wrap, .bar { padding-left: 20px; padding-right: 20px }
   h1 { font-size: 30px }
