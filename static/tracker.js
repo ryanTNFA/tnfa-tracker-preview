@@ -1,8 +1,8 @@
-// Search, the definition beside a word, an opened award, and the phone's two buttons. The pages arrive with their numbers
-// on them; an award's amounts arrive ready to show. Nothing here rounds or adds up.
-(() => {
+// On every page: search, the definition beside a word, what a chart says on hover, and the phone's two buttons.
+// The pages arrive with their numbers on them. Nothing in these scripts rounds or adds up.
+const tracker = (() => {
   "use strict";
-  const root = document.body.dataset.root, stamp = document.body.dataset.stamp;
+  const page = document.documentElement, root = document.body.dataset.root, stamp = document.body.dataset.stamp;
   const find = (selector, from = document) => from.querySelector(selector);
   const make = (tag, set = {}, ...inside) => {
     const e = document.createElement(tag);
@@ -15,7 +15,7 @@
     if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
     return answer.json();
   };
-  // site/export.py compares names the same way
+  // site/common.py compares names the same way
   const plain = text => text.toLowerCase().replace(/[’']/g, "").normalize("NFKD").replace(/\p{M}/gu, "")
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
@@ -25,9 +25,12 @@
   for (const note of document.querySelectorAll(".word")) {
     note.addEventListener("beforetoggle", e => {
       if (e.newState !== "open" || !word) return;
-      const at = word.getBoundingClientRect(), page = document.documentElement;
+      const at = word.getBoundingClientRect();
       const left = Math.max(16, Math.min(at.left, page.clientWidth - Math.min(340, page.clientWidth - 32) - 16));
-      const above = at.bottom + 200 > page.clientHeight && at.top > 200;
+      note.style.display = "block";                       // laid out for a moment, to see how tall it is
+      const tall = note.offsetHeight + 16;
+      note.style.display = "";
+      const above = at.bottom + tall > page.clientHeight && at.top > tall;
       Object.assign(note.style, {
         position: "absolute", margin: 0, right: "auto", left: `${left + scrollX}px`,
         top: above ? "auto" : `${at.bottom + scrollY + 8}px`, bottom: above ? `${page.clientHeight - at.top - scrollY + 8}px` : "auto",
@@ -36,35 +39,71 @@
     note.addEventListener("toggle", e => { if (e.newState === "open") note.focus({ preventScroll: true }); });
   }
 
-  // The amount behind a colored piece of a bar, on hover. The same words are in the page for a screen reader.
+  // What a piece of a chart stands for: on hover, on a touch, or when the keyboard reaches it. The page holds the same words
+  // and numbers for a screen reader, in the piece itself or in the table under the chart.
   const tip = make("div", { class: "tip", "aria-hidden": "true", hidden: "" });
   document.body.append(tip);
-  document.addEventListener("pointermove", e => {
-    const piece = e.pointerType === "mouse" ? e.target.closest?.("[data-tip]") : null;
+  const tell = (piece, x, y) => {
     tip.hidden = !piece;
     if (!piece) return;
-    tip.textContent = piece.dataset.tip;
-    tip.style.left = `${Math.max(8, Math.min(e.clientX + 12, document.documentElement.clientWidth - tip.offsetWidth - 8))}px`;
-    tip.style.top = `${e.clientY - tip.offsetHeight - 12}px`;
+    const [first, ...rest] = piece.dataset.tip.split("|");
+    tip.replaceChildren(make("b", {}, first), ...rest.map(line => make("span", {}, line)));
+    tip.style.left = `${Math.max(8, Math.min(x + 12, page.clientWidth - tip.offsetWidth - 8))}px`;
+    tip.style.top = `${y - tip.offsetHeight > 18 ? y - tip.offsetHeight - 12 : y + 22}px`;
+  };
+  const piece = e => e.target.closest?.("[data-tip]");
+  document.addEventListener("pointermove", e => { if (e.pointerType === "mouse") tell(piece(e), e.clientX, e.clientY); });
+  document.addEventListener("click", e => { if (e.pointerType !== "mouse") tell(piece(e)?.closest("a") ? null : piece(e), e.clientX, e.clientY); });
+  document.addEventListener("focusin", e => {
+    const link = e.target.closest?.("a[data-tip]");
+    if (!link?.matches(":focus-visible")) return tell(null);
+    const at = link.getBoundingClientRect();
+    tell(link, at.left, at.top);
   });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") tell(null); });
+  addEventListener("scroll", () => tell(null), { passive: true });
+
+  // On a ribbon chart, a name lights up its own ribbons.
+  for (const flow of document.querySelectorAll(".flow")) {
+    const light = e => {
+      const name = e?.target.closest("[data-side]");
+      flow.classList.toggle("dim", !!name);
+      for (const p of flow.querySelectorAll("path")) p.classList.toggle("hot", !!name && p.dataset[name.dataset.side] === name.dataset.at);
+    };
+    for (const event of ["pointerover", "focusin"]) flow.addEventListener(event, light);
+    for (const event of ["pointerleave", "focusout"]) flow.addEventListener(event, () => light());
+  }
+
+  // Two views of one chart
+  for (const group of document.querySelectorAll("[data-switch]")) {
+    group.addEventListener("click", e => {
+      const chosen = e.target.closest("[data-show]");
+      if (!chosen) return;
+      for (const b of group.children) {
+        b.setAttribute("aria-pressed", b === chosen);
+        find(`#${b.dataset.show}`).hidden = b !== chosen;
+      }
+    });
+  }
 
   // Search. What people type stays on their own screen: it never reaches the address, a server or the analytics.
   const form = find("#search"), box = find("input", form), list = find("#found"), said = find("#found-count");
-  const opener = find(".icon.find"), menu = find(".icon.menu");
+  const opener = find(".icon.find"), menu = find(".icon.menu"), full = () => page.classList.contains("searching");
   let names = null, options = [], at = -1;
   const words = list => list.flatMap(n => plain(n).split(" "));
   const known = () => names ??= load("search").then(all => all.map(e => ({ ...e, own: words([e.name, ...e.exact]), all: words([e.name, ...e.exact, ...e.also]) })),
     problem => { names = null; throw problem; });
 
-  // An exact name, short name or code comes first, with its group. Then countries before accounts, most money first.
-  // Other sources' names for the same thing count from three letters on.
+  // An exact name, short name or code comes first, with its group. Then each group in turn, the most money or the newest
+  // first. Other sources' names for the same thing count from three letters on.
   const matches = (all, typed) => {
-    const asked = typed.split(" "), from = typed.length > 2 ? "all" : "own", order = ["Countries", "Accounts"];
+    const asked = typed.split(" "), from = typed.length > 2 ? "all" : "own", order = ["Countries", "Accounts", "Partners", "Announcements"];
     const found = all.map(e => ({ e, exact: e.exact.includes(typed) }))
       .filter(m => m.exact || asked.every(a => m.e[from].some(w => w.startsWith(a))))
-      .sort((a, b) => b.exact - a.exact || a.e.order - b.e.order);
+      .sort((a, b) => b.exact - a.exact);
     const has = group => found.some(m => m.exact && m.e.group === group);
-    return order.sort((a, b) => has(b) - has(a)).map(group => [group, found.filter(m => m.e.group === group).slice(0, 7)]).filter(g => g[1].length);
+    const groups = order.filter(group => found.some(m => m.e.group === group)).sort((a, b) => has(b) - has(a));
+    return groups.map(group => [group, found.filter(m => m.e.group === group).slice(0, groups.length > 1 ? 5 : 12)]);
   };
   const choose = n => {
     at = n;
@@ -80,24 +119,24 @@
     let found;
     try { found = matches(await known(), typed); } catch { return say("Search isn’t available right now."); }
     if (typed !== plain(box.value)) return;      // they typed on while the names were loading
-    if (!found.length) { box.setAttribute("aria-expanded", "false"); return say(`Nothing here is called “${box.value.trim()}”. Try a country or an account.`); }
+    if (!found.length) { box.setAttribute("aria-expanded", "false"); return say(`Nothing here is called “${box.value.trim()}”. Try a country, an account or a partner.`); }
     options = [];
     list.replaceChildren(...found.map(([group, ms], g) => {
       const rows = ms.map(({ e }) => {
-        const row = make(e.url ? "a" : "div", { role: "option", id: `found-${options.length}`, href: e.url && root + e.url, tabindex: e.url && "-1", "aria-disabled": e.url ? null : "true" },
-          make("span", {}, e.name), make("small", {}, [e.note, e.url ? null : "not built yet"].filter(Boolean).join(", ")));
+        const row = make("a", { role: "option", id: `found-${options.length}`, href: root + e.url, tabindex: "-1" }, make("span", {}, e.name), make("small", {}, e.note || ""));
         options.push(row);
         return row;
       });
       return make("div", { role: "group", "aria-labelledby": `group-${g}` }, make("div", { class: "group", id: `group-${g}` }, group), ...rows);
     }));
     list.hidden = false;
+    list.scrollTop = 0;
     box.setAttribute("aria-expanded", "true");
     choose(0);
     said.textContent = `${options.length} ${options.length === 1 ? "match" : "matches"}`;
   };
   const screen = open => {               // on a phone, search takes the whole screen
-    document.documentElement.classList.toggle("searching", open);
+    page.classList.toggle("searching", open);
     opener.setAttribute("aria-expanded", open);
     for (const e of document.querySelectorAll("main, footer, nav, .brand, .icon, .preview")) e.inert = open;
     if (open) box.focus(); else { box.value = ""; shut(); opener.focus(); }
@@ -109,61 +148,22 @@
       e.preventDefault();
       if (options.length) choose((at + (e.key === "ArrowDown" ? 1 : -1) + options.length) % options.length);
     } else if (e.key === "Escape") {
-      if (document.documentElement.classList.contains("searching")) screen(false);
+      if (full()) screen(false);
       else if (list.hidden) box.value = ""; else shut();
     }
   });
-  form.addEventListener("submit", e => { e.preventDefault(); if (options[at]?.href) location.href = options[at].href; });
+  form.addEventListener("submit", e => { e.preventDefault(); options[at]?.click(); });
   list.addEventListener("pointerdown", e => e.preventDefault());        // keep the cursor in the box
-  form.addEventListener("focusout", e => {
-    if (!form.contains(e.relatedTarget) && !document.documentElement.classList.contains("searching")) shut();
+  list.addEventListener("click", e => {
+    if (!e.target.closest("a") || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (full()) screen(false); else { box.value = ""; shut(); }         // the match may be on this same page
   });
+  form.addEventListener("focusout", e => { if (!form.contains(e.relatedTarget) && !full()) shut(); });
   opener.addEventListener("click", () => screen(true));
   find(".close", form).addEventListener("click", () => screen(false));
+  const views = find(".views > div"), current = find(".views [aria-current]");     // on a phone the row of views can be wider than the screen
+  if (current) views.scrollLeft = current.offsetLeft - (views.clientWidth - current.offsetWidth) / 2;
   menu.addEventListener("click", () => menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true"));
 
-  // An opened award. The address carries its number; one of 64 small files carries the award (site/export.py, part).
-  const place = find("#award");
-  if (!place) return;
-  const part = id => {
-    let h = 0x811c9dc5;
-    for (const byte of new TextEncoder().encode(id)) h = Math.imul(h ^ byte, 0x01000193) >>> 0;
-    return String(h % 64).padStart(2, "0");
-  };
-  const show = (...inside) => { place.replaceChildren(...inside); place.setAttribute("aria-busy", "false"); };
-  const message = (title, text) => show(make("section", { class: "top" }, make("h1", {}, title), make("p", { class: "then" }, text, " ",
-    make("a", { href: "https://www.usaspending.gov/search" }, "Search on USAspending"), ".")));
-  const value = (award, path) => path.split(".").reduce((v, k) => v?.[k], award);
-  const opened = award => {
-    const page = find("#opened").content.cloneNode(true);
-    const has = { reported: award.reported && !award.agree, two: award.reported && !award.agree, agree: award.agree, stops: award.stops };
-    for (const e of page.querySelectorAll("[data-if]")) if (!has[e.dataset.if]) e.remove();
-    for (const e of page.querySelectorAll("[data-text]")) e.textContent = value(award, e.dataset.text);
-    for (const e of page.querySelectorAll("[data-amount]")) {
-      e.value = award[e.dataset.amount].value;
-      e.textContent = award[e.dataset.amount].text;
-    }
-    find(".tags", page).append(...award.tags.map(t => find(`#tags .${t}`).cloneNode(true)));
-    const where = find("[data-place]", page);
-    if (award.place_address) { where.href = `${root}country/${award.place_address}/`; where.textContent = award.place; }
-    else where.replaceWith(award.place);
-    find("[data-link]", page).href = award.usaspending;
-    const copied = find("[role=status]", page);
-    find("[data-copy]", page).addEventListener("click", () => navigator.clipboard.writeText(location.href)
-      .then(() => { copied.textContent = "Copied"; }, () => { copied.textContent = "Copy the address at the top of your browser"; }));
-    const text = find(".official p", page), more = find(".official .term", page), stops = find(".official .note", page);
-    const whole = () => { text.classList.remove("short"); more.hidden = true; if (stops) stops.hidden = false; };
-    text.classList.add("short");
-    more.addEventListener("click", whole);
-    requestAnimationFrame(() => { if (text.scrollHeight > text.clientHeight + 1) more.hidden = false; else whole(); });
-    return page;
-  };
-  const number = (new URLSearchParams(location.search).get("award") || "").trim().toUpperCase();
-  if (!number) message("No award chosen", "Open one from a country’s page.");
-  else load(`award/${part(number)}`).then(awards => {
-    const found = awards[number];
-    if (!found) return message("This award isn’t here yet", `${number} isn’t one of the awards this version holds.`);
-    show(...found.map(opened));
-    document.title = `${found[0].partner}, ${found[0].record.text} | Foreign assistance tracker`;
-  }).catch(() => message("The award didn’t load", "Try again in a minute."));
+  return { root, find, make, load };
 })();
