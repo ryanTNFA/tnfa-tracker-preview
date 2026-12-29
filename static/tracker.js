@@ -164,6 +164,11 @@ const tracker = (() => {
   const views = find(".views > div"), current = find(".views [aria-current]");     // on a phone the row of views can be wider than the screen
   if (current) views.scrollLeft = current.offsetLeft - (views.clientWidth - current.offsetWidth) / 2;
   menu.addEventListener("click", () => menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true"));
+  find("header").addEventListener("keydown", e => {
+    if (e.key !== "Escape" || menu.getAttribute("aria-expanded") !== "true") return;
+    menu.setAttribute("aria-expanded", "false");
+    menu.focus();
+  });
 
   return { root, find, make, load };
 })();

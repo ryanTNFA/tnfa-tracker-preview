@@ -16,7 +16,7 @@
   const opened = award => {
     const page = find("#opened").content.cloneNode(true), { record, reported, older, agree } = award;
     const has = { record, reported: reported && !older && !agree, older: reported && older, norecord: !record, two: record && reported && !older && !agree,
-                  agree, differs: award.differs, account: award.account, others: award.others, moved: award.recorded, renumbered: award.renumbered, stops: award.stops, entries: award.entries.length, changes: award.changes.length };
+                  agree, differs: award.differs, account: award.account, others: award.others, below: award.below, silent: award.silent, moved: award.recorded, unsure: award.unsure, renumbered: award.renumbered, stops: award.stops, entries: award.entries.length, changes: award.changes.length, cancels: award.cancels };
     for (const e of page.querySelectorAll("[data-if]")) if (!has[e.dataset.if]) e.remove();
     for (const e of page.querySelectorAll("[data-text]")) e.textContent = value(award, e.dataset.text);
     for (const e of page.querySelectorAll("[data-amount]")) {
@@ -54,7 +54,7 @@
     place.hidden = false;
     load(`award/${part(number)}`).then(awards => {
       const found = awards[number];
-      if (!found) return message("This award isn’t here", `${number} isn’t one of the awards this tracker holds.`);
+      if (!found) return message("This award isn’t here", `Either no money moved on ${number} since ${find("#count").dataset.since}, or it is outside this tracker.`);
       place.replaceChildren(...found.map(opened));
       document.title = `${found[0].partner}${found[0].record ? `, ${found[0].record.text}` : ""} | Foreign assistance tracker`;
     }).catch(() => message("The award didn’t load", "Try again in a minute."));
@@ -63,19 +63,21 @@
 
   // The list. The newest fifty rows of $1 million or more arrive on the page. Every other row comes from changes.json, and the
   // rows under $1 million from small.json, once someone asks for them.
-  const form = find("#filters"), rows = find("#rows"), more = find("#more"), count = find("#count"), one = find("#partner");
+  const form = find("#filters"), rows = find("#rows"), more = find("#more"), count = find("#count"), one = find("#partner"), clear = find("#clear");
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], STEP = 50;
-  const FLAGS = { new: "n", continuing: "c", taken_back: "b", moved_from_usaid: "m", replaced: "p", cover_ended: "e", insurance: "i", not_reported: "r" };
+  const FLAGS = { new: "n", continuing: "c", taken_back: "b", moved_from_usaid: "m", replaced: "p", cancels_out: "o", cover_ended: "e", insurance: "i", not_reported: "r" };
   const choices = ["country", "account", "label"], number_of = n => n.toLocaleString("en-US");
+  const heading = find("#changes h1"), whole = { heading: [...heading.childNodes], title: document.title };
   let names = null, every = null, partner = asked.get("partner") || "", all = asked.has("all"), wanted = [], drawn = 0, year = 0;
 
   const row = r => {
     const [y, m, d] = r[0].split("-").map(Number), fiscal = y + (m >= 10);
     const place = r[3].length === 1 ? names.places[r[3][0]][1] : `${r[3].length} countries`;
     const account = r[4].length === 1 ? names.accounts[r[4][0]][1] : r[4].length ? "several accounts" : names.agencies[r[5]];
-    const [name, under] = partner ? [place, account] : [names.partners[r[2]][1], `${place}, ${account}`];       // one partner's awards: the heading names it
+    const [slug, called] = names.partners[r[2]];
+    const [name, under] = partner ? [place, account] : [called, `${place}, ${account}`];       // one partner's awards: the heading names it
     const line = make("li", {}, make("time", { datetime: r[0] }, `${d} ${MONTHS[m - 1]} ${y}`), " ",
-      make("span", { class: "name" }, make("a", { href: `${root}awards/?award=${encodeURIComponent(r[1])}` }, name), make("small", {}, under)), " ",
+      make("span", { class: "name" }, make("a", { href: `${root}awards/?award=${encodeURIComponent(r[1])}`, ...partner || slug ? {} : { "aria-label": `${called}, award ${r[1]}` } }, name), make("small", {}, under)), " ",
       make("span", { class: "tags" }, ...Object.keys(FLAGS).filter(k => r[6].includes(FLAGS[k])).map(tag)), " ", make("b", {}, r[7]));
     if (fiscal === year) return [line];
     year = fiscal;
@@ -87,8 +89,19 @@
     more.hidden = drawn >= wanted.length;
     more.textContent = `Show ${Math.min(STEP, wanted.length - drawn)} more`;
     const size = all ? "" : " of $1 million or more", since = `since ${count.dataset.since}`, n = wanted.length;
-    count.textContent = !n ? (all ? `No change here ${since}.` : `No change of $1 million or more here ${since}. “Every change” also shows smaller ones.`)
+    count.textContent = !n ? (all ? `No change here ${since}.` : `No change of $1 million or more here ${since}. “Every change” shows smaller ones, if there are any.`)
       : n === 1 ? `One change${size} ${since}.` : drawn < n ? `The newest ${number_of(drawn)} of ${number_of(n)} changes${size} ${since}.` : `${number_of(n)} changes${size} ${since}.`;
+  };
+  // What the filters choose, in words. The heading, the tab and the totals above the list follow it, so an address always
+  // opens the page it was copied from. The filters themselves stay where they are on the screen.
+  const named = () => {
+    const about = [partner && (names.partners.find(p => p[0] === partner)?.[1] ?? "A partner not on this list"), ...choices.map(k => form.elements[k].value && form.elements[k].selectedOptions[0].text)].filter(Boolean).join(", ");
+    const from = form.getBoundingClientRect().top;
+    document.documentElement.classList.toggle("filtered", !!about);
+    if (about) heading.textContent = `${about}: what changed since ${count.dataset.since}`; else heading.replaceChildren(...whole.heading);
+    document.title = about ? `${about}: what changed | Foreign assistance tracker` : whole.title;
+    clear.hidden = !about;
+    if (document.documentElement.classList.contains("ready") && scrollY) scrollBy(0, form.getBoundingClientRect().top - from);
   };
   const show = async () => {
     try {
@@ -103,6 +116,7 @@
     const at = { country: index("places", country), account: index("accounts", account), partner: index("partners", partner) };
     wanted = (all ? every : names.rows).filter(r => (!country || r[3].includes(at.country)) && (!account || r[4].includes(at.account)) && (!partner || r[2] === at.partner)
       && (!label || r[6].includes(FLAGS[label])));
+    named();
     one.hidden = !partner;
     find("span", one).textContent = `Awards to ${names.partners[at.partner]?.[1] ?? "a partner not on this list"} only.`;
     rows.replaceChildren();
@@ -125,10 +139,18 @@
     if (b) { all = !!b.dataset.all; size(); changed(); }
   });
   find("button", one).addEventListener("click", () => { partner = ""; changed(); form.elements.country.focus(); });
+  clear.addEventListener("click", () => {
+    partner = "";
+    for (const k of choices) form.elements[k].value = "";
+    changed();
+    form.elements.country.focus();
+  });
   more.addEventListener("click", async () => {
-    if (names) return draw();
-    await show();                       // the first fifty again, now from the file, then the next
-    if (names) draw();
+    if (!names) await show();           // the first fifty again, now from the file, then the next
+    if (!names) return;
+    const before = rows.children.length;
+    draw();
+    find("a", [...rows.children].slice(before).find(li => li.className !== "year")).focus({ preventScroll: true });       // the keyboard goes on from the first new row
   });
   for (const k of choices) {
     const chosen = asked.get(k) || "";
@@ -136,13 +158,6 @@
   }
   size();
   form.hidden = more.hidden = false;
-  if (partner || all || choices.some(k => form.elements[k].value)) {
-    show().then(() => {
-      const about = [names && partner ? names.partners.find(p => p[0] === partner)?.[1] : null, ...choices.map(k => form.elements[k].value && form.elements[k].selectedOptions[0].text)].filter(Boolean);
-      if (about.length) {
-        find("#changes h1").textContent = `${about.join(", ")}: what changed since ${count.dataset.since}`;
-        document.title = `${about.join(", ")}: what changed | Foreign assistance tracker`;
-      }
-    }).finally(() => document.documentElement.classList.add("ready"));
-  }
+  const ready = () => document.documentElement.classList.add("ready");
+  if (partner || all || choices.some(k => form.elements[k].value)) show().finally(ready); else ready();
 })();

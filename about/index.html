@@ -11,12 +11,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23cdd4df' d='M1 1h6v6H1zM9 1h6v6H9zM9 9h6v6H9z'/%3E%3Cpath fill='%231f5c9e' d='M1 9h6v6H1z'/%3E%3C/svg%3E">
 <link rel="preload" href="../static/fonts/newsreader-normal-400600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../static/fonts/inter-normal-300700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../static/tracker.css?v=66d46c9de8">
+<link rel="stylesheet" href="../static/tracker.css?v=44eca3789c">
 <script>try{if(localStorage.getItem("tracker-preview")==="fb014b0b922bd3988b5e42fc017f4ded3590486ba60c627eb68d2005a56c6ddb")document.documentElement.classList.remove("covered")}catch(e){}</script>
-<script src="../static/cover.js?v=66d46c9de8" defer></script>
-<script src="../static/tracker.js?v=66d46c9de8" defer></script>
+<script src="../static/cover.js?v=44eca3789c" defer></script>
+<script src="../static/tracker.js?v=44eca3789c" defer></script>
 </head>
-<body data-root="../" data-stamp="66d46c9de8">
+<body data-root="../" data-stamp="44eca3789c">
 <div id="cover">
 <form data-hash="fb014b0b922bd3988b5e42fc017f4ded3590486ba60c627eb68d2005a56c6ddb">
 <h1>Foreign assistance tracker</h1>
@@ -80,7 +80,7 @@
 <p>Four things to the data. Pages say so where they show it, and no person has checked its choices yet.</p>
 <ul class="plain-list">
 <li><b>Purpose.</b> It picked one for awards that ForeignAssistance.gov hasn’t sorted yet, from the award’s official description.</li>
-<li><b>Place.</b> A record names one place for each award, often the partner’s office. For large awards that ForeignAssistance.gov hasn’t split yet, it read the description and moved <data value="44" data-k="ai:awards">44</data>, worth <data value="9895776056.0" data-k="ai:amount">$9.9B</data> in fiscal 2026, to <a href="../country/worldwide-or-regional/">Worldwide or regional</a>.</li>
+<li><b>Place.</b> A record names one place for each award, often the partner’s office. For large awards that ForeignAssistance.gov hasn’t split yet, it read the description and moved <data value="44" data-k="ai:awards">44</data>, worth <data value="9895776056.0" data-k="ai:amount">$9.9B</data> in fiscal 2026, to <a href="../country/worldwide-or-regional/">Worldwide or regional</a>. It left <data value="1" data-k="unsure:awards">one</data>, worth <data value="201000000.0" data-k="unsure">$201.0M</data>, for a person to place.</li>
 <li><b>Matches.</b> It reviewed every possible match between an announcement and an award. It also listed awards the rules had missed, which entries show as possible matches.</li>
 <li><b>Short descriptions.</b> It wrote the ones on <a href="../announcements/not-on-the-list/">Not on the list</a>, from the official descriptions.</li>
 </ul>
@@ -99,11 +99,13 @@
 <section>
 <h2>Common questions</h2>
 <h3>Why is “new money” less than what was obligated?</h3>
-<p>Obligations count everything an account committed. New money counts only what the account reports tie to an award. For fiscal 2026 that is <data value="0.5555448537084606" data-k="traced">56%</data> of obligations, after what was taken back from earlier awards. For the rest, the reports name no award. Salaries, rent and money passed to other agencies, for example, aren’t awards.</p>
+<p>Obligations count everything an account committed. New money counts only what the account reports tie to an award. For fiscal 2026 that is <data value="0.5870546101206777" data-k="traced">59%</data> of obligations. For the rest, the reports name no award. Salaries, rent and money passed to other agencies, for example, aren’t awards.</p>
 <h3>Why is the year before shown in some places only?</h3>
 <p>By month and by partner, the two years compare well. By country they don’t yet: the government has split most of fiscal 2025’s awards by country and few of fiscal 2026’s, so nearly every country would look as if it had lost money.</p>
 <h3>Why does an award show two amounts?</h3>
-<p>Agencies report award amounts in two places, on different schedules. We show both, with their dates.</p>
+<p>Agencies report award amounts in two places: the award’s own record, and the reports of the accounts that pay for it. The two can differ in timing, and sometimes in what they count. We show both, with their dates.</p>
+<h3>Do the two records agree?</h3>
+<p>Mostly. Yearly totals here come from account reports. For <data value="0.06960663852688107" data-k="unconfirmed">7%</data> of fiscal 2026’s new money, the award’s own record shows nothing added that year. Most of it is in older USAID awards, and the records don’t say why.</p>
 <h3>Why is the government’s total so large?</h3>
 <p>It counts payments from one government fund to another, so it is larger than the roughly $7 trillion people usually hear.</p>
 <h3>Does money past its deadline disappear?</h3>
@@ -116,6 +118,7 @@
 <dl><dt>Account not reported yet</dt><dd>The award is public, but the agency hasn’t said which account pays for it. It may turn out to be an account outside this tracker. Until we know, the totals for a full year leave it out.</dd>
 <dt>Awarded</dt><dd>We found the award, or awards, and they hold at least 80% of the announced amount.</dd>
 <dt>Being checked</dt><dd>An AI found an award that may belong to this entry and wasn’t sure. A person has to decide.</dd>
+<dt>Cancels out</dt><dd>The same amount was added to this award and taken back within 60 days, often to change which account pays. The award ends up where it was, so we count neither side.</dd>
 <dt>Carried over</dt><dd>Money from earlier years that was still on the account’s books when fiscal 2026 began.</dd>
 <dt>Continuing</dt><dd>A change to an award that already existed.</dd>
 <dt>Cover ended</dt><dd>Insurance that ended or shrank. No money was taken back.</dd>
@@ -126,7 +129,7 @@
 <dt>Moved from USAID</dt><dd>The State Department took over an award USAID had signed and gave it a new number. The old number goes down by the same amount. We count neither side: it isn’t new money, and nothing was taken back.</dd>
 <dt>New</dt><dd>The first entry for this award in federal records.</dd>
 <dt>New number</dt><dd>The agency closed one award and signed another for the same work and the same amount. We count neither side.</dd>
-<dt>Newly obligated</dt><dd>The total for awards that gained money during the year.</dd>
+<dt>Newly obligated</dt><dd>The total for awards that gained money during the year, from account reports. An award’s own record can show a different amount or date.</dd>
 <dt>No award found yet</dt><dd>No award in the records matches this entry. Some take weeks to appear.</dd>
 <dt>No deadline</dt><dd>Congress let this money stay available until it is used.</dd>
 <dt>Obligated</dt><dd>Legally committed, for example in a grant or a contract.</dd>
@@ -139,20 +142,22 @@
 <dt>Possible match</dt><dd>An award that may belong to this entry. The match isn’t confirmed, so the entry’s label doesn’t count it.</dd>
 <dt>Program or agreement</dt><dd>The entry’s title names a program, an agreement or a response, not a recipient, so there is no single award to look for. Where an AI found awards that may belong to it, the entry shows them.</dd>
 <dt>Provided by Congress</dt><dd>New money Congress gave this account for fiscal 2026.</dd>
+<dt>Recipients not named</dt><dd>The public record gives a stand-in instead of a name, such as “miscellaneous foreign awardees” or “domestic awardees (undisclosed)”. We show the money and don’t guess who received it.</dd>
+<dt>Shared with other accounts</dt><dd>Other accounts also pay for this award. The amount is for the whole award, not for this account’s part of it.</dd>
 <dt>Sorted by AI</dt><dd>ForeignAssistance.gov sorts awards by purpose, but it runs months behind. Until it catches up, AI picks a purpose from the award’s official description. No person has checked those choices yet.</dd>
-<dt>Taken back</dt><dd>Money removed from an award after it was committed, for example because the work ended early or cost less. Officials call this deobligation.</dd>
+<dt>Taken back</dt><dd>Money removed from an award after it was committed, for example because the work ended early or cost less. Officials call this deobligation. Yearly totals come from account reports, which can differ from an award’s own record.</dd>
 <dt>The year it expires</dt><dd>The last day for signing new awards with this money is 30 September of that year.</dd>
 <dt>Traced to an award</dt><dd>Money we can follow from an account to a named award in federal records.</dd>
 <dt>U.S. share per year</dt><dd>What the agreement says the United States means to provide, divided by its years. A plan, not an award.</dd>
 <dt>Why $11.2 trillion?</dt><dd>It counts payments from one government fund to another, so it is larger than the roughly $7 trillion people usually hear.</dd>
-<dt>Why two amounts?</dt><dd>Agencies report award amounts in two places, on different schedules. We show both, with their dates.</dd>
+<dt>Why two amounts?</dt><dd>Agencies report award amounts in two places: the award’s own record, and the reports of the accounts that pay for it. The two can differ in timing, and sometimes in what they count. We show both, with their dates.</dd>
 </dl>
 </section>
 </div>
 </main>
 <footer>
 <div class="wrap">
-<p>What was obligated, awarded or taken back comes from <a href="https://www.usaspending.gov/">USAspending.gov</a>, the government’s own record of its spending. What was announced comes from the announcements. Award records run to <time datetime="2026-12-24">24 December 2026</time>, account balances to <time datetime="2026-09-30">30 September 2026</time>.</p>
+<p>What was obligated, awarded or taken back comes from <a href="https://www.usaspending.gov/">USAspending.gov</a>, the government’s own record of its spending. What was announced comes from the announcements. Contracts run to <time datetime="2026-12-23">23 December 2026</time>, grants are complete to <time datetime="2026-11-26">26 November 2026</time>, and account balances run to <time datetime="2026-09-30">30 September 2026</time>.</p>
 <p><a href="../about/">How this works, and common questions</a>. Found a mistake? Write to <a href="mailto:contact@thenewforeignassistance.org">contact@thenewforeignassistance.org</a>.</p>
 </div>
 </footer>
