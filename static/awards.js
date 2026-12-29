@@ -16,7 +16,7 @@
   const opened = award => {
     const page = find("#opened").content.cloneNode(true), { record, reported, older, agree } = award;
     const has = { record, reported: reported && !older && !agree, older: reported && older, norecord: !record, two: record && reported && !older && !agree,
-                  agree, differs: award.differs, account: award.account, others: award.others, moved: award.recorded, stops: award.stops, entries: award.entries.length, changes: award.changes.length };
+                  agree, differs: award.differs, account: award.account, others: award.others, moved: award.recorded, renumbered: award.renumbered, stops: award.stops, entries: award.entries.length, changes: award.changes.length };
     for (const e of page.querySelectorAll("[data-if]")) if (!has[e.dataset.if]) e.remove();
     for (const e of page.querySelectorAll("[data-text]")) e.textContent = value(award, e.dataset.text);
     for (const e of page.querySelectorAll("[data-amount]")) {
@@ -24,10 +24,14 @@
       e.textContent = award[e.dataset.amount].text;
     }
     find(".tags", page).append(...award.tags.map(tag));
-    const places = award.places.map(([name, url]) => make("a", { href: root + url }, name));
+    const places = award.places.map(([name, url]) => url ? make("a", { href: root + url }, name) : name);
     find("[data-places]", page).append(...(places.length > 12 ? [`${places.length} countries`] : places.length ? together(places) : ["No country named"]));
+    if (award.renumbered) {
+      const { before, ids, after } = award.renumbered;
+      find("[data-renumbered]", page).append(before, ...together(ids.map(id => make("a", { href: `${root}awards/?award=${encodeURIComponent(id)}` }, id))), after);
+    }
     find("[data-entries]", page)?.append(...award.entries.map(([key, title, day]) => make("li", {}, make("time", {}, day), make("a", { href: `${root}announcements/#${key}` }, title))));
-    find("[data-changes]", page)?.append(...award.changes.map(([day, text]) => make("li", {}, make("time", {}, day), make("span", {}, text.startsWith("−") ? "Taken back" : "Added"), make("b", {}, text.replace("−", "")))));
+    find("[data-changes]", page)?.append(...award.changes.map(([day, amount, what]) => make("li", {}, make("time", {}, day), make("span", {}, what), make("b", {}, amount))));
     find("[data-link]", page).href = award.usaspending;
     const partner = find("[data-partner]", page);
     if (award.partner_url) { partner.href = root + award.partner_url; partner.textContent = `More about ${award.partner}`; } else partner.remove();
@@ -61,7 +65,7 @@
   // rows under $1 million from small.json, once someone asks for them.
   const form = find("#filters"), rows = find("#rows"), more = find("#more"), count = find("#count"), one = find("#partner");
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], STEP = 50;
-  const FLAGS = { new: "n", continuing: "c", taken_back: "b", moved_from_usaid: "m", insurance: "i", not_reported: "r" };
+  const FLAGS = { new: "n", continuing: "c", taken_back: "b", moved_from_usaid: "m", replaced: "p", cover_ended: "e", insurance: "i", not_reported: "r" };
   const choices = ["country", "account", "label"], number_of = n => n.toLocaleString("en-US");
   let names = null, every = null, partner = asked.get("partner") || "", all = asked.has("all"), wanted = [], drawn = 0, year = 0;
 
@@ -136,8 +140,8 @@
     show().then(() => {
       const about = [names && partner ? names.partners.find(p => p[0] === partner)?.[1] : null, ...choices.map(k => form.elements[k].value && form.elements[k].selectedOptions[0].text)].filter(Boolean);
       if (about.length) {
-        find("#changes h1").textContent = `${about.join(", ")}: every change since ${count.dataset.since}`;
-        document.title = `${about.join(", ")}: every change | Foreign assistance tracker`;
+        find("#changes h1").textContent = `${about.join(", ")}: what changed since ${count.dataset.since}`;
+        document.title = `${about.join(", ")}: what changed | Foreign assistance tracker`;
       }
     }).finally(() => document.documentElement.classList.add("ready"));
   }

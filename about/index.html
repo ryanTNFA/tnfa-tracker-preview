@@ -11,12 +11,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23cdd4df' d='M1 1h6v6H1zM9 1h6v6H9zM9 9h6v6H9z'/%3E%3Cpath fill='%231f5c9e' d='M1 9h6v6H1z'/%3E%3C/svg%3E">
 <link rel="preload" href="../static/fonts/newsreader-normal-400600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../static/fonts/inter-normal-300700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../static/tracker.css?v=6bc60b83e4">
+<link rel="stylesheet" href="../static/tracker.css?v=66d46c9de8">
 <script>try{if(localStorage.getItem("tracker-preview")==="fb014b0b922bd3988b5e42fc017f4ded3590486ba60c627eb68d2005a56c6ddb")document.documentElement.classList.remove("covered")}catch(e){}</script>
-<script src="../static/cover.js?v=6bc60b83e4" defer></script>
-<script src="../static/tracker.js?v=6bc60b83e4" defer></script>
+<script src="../static/cover.js?v=66d46c9de8" defer></script>
+<script src="../static/tracker.js?v=66d46c9de8" defer></script>
 </head>
-<body data-root="../" data-stamp="6bc60b83e4">
+<body data-root="../" data-stamp="66d46c9de8">
 <div id="cover">
 <form data-hash="fb014b0b922bd3988b5e42fc017f4ded3590486ba60c627eb68d2005a56c6ddb">
 <h1>Foreign assistance tracker</h1>
@@ -67,20 +67,22 @@
 <section>
 <h2>What counts as foreign assistance here</h2>
 <p><data value="20" data-k="accounts">20</data> accounts: the ones USAID used to run and the State Department runs now, the Millennium Challenge Corporation, the Development Finance Corporation, the Trade and Development Agency, and <data value="1471577301.21" data-k="dues">$1.5B</data> in yearly dues to international organizations. No military or police assistance, and nothing other departments spend abroad from their own budgets. <a href="../look-up/">See all the accounts</a>.</p>
-<p>Some awards are also paid for by accounts outside this tracker, such as the National Institutes of Health’s. Where the account reports show that only those paid for a change, we leave it out.</p>
+<p>Some awards are also paid for by accounts outside this tracker, such as the National Institutes of Health’s. Where those paid for most of a change, we leave it out. We also leave out an award with no account reported yet when nearly all awards of its kind were paid from outside.</p>
 </section>
 <section>
 <h2>How announcements are listed and matched</h2>
 <p>The New Foreign Assistance keeps a list of announcements by hand, mostly from State Department releases. Each entry keeps the announced amount in its own words, and those amounts are never added up, because some cover several years and some repeat each other.</p>
 <p>For entries that name a recipient, rules compare the recipient, amount, country and date with the award records. An AI then reviews every possible match and says whether it holds. An entry is “awarded” when its awards hold at least 80% of the announced amount, and “partly awarded” below that. No person has checked the matches yet.</p>
+<p>A country’s page lists the entries that name it in their title or in the list’s country field. One that names it only in its text can be missing there.</p>
 </section>
 <section>
 <h2>What an AI did</h2>
-<p>Three things. Pages say so beside the number, and no person has checked its choices yet.</p>
+<p>Four things to the data. Pages say so where they show it, and no person has checked its choices yet.</p>
 <ul class="plain-list">
 <li><b>Purpose.</b> It picked one for awards that ForeignAssistance.gov hasn’t sorted yet, from the award’s official description.</li>
 <li><b>Place.</b> A record names one place for each award, often the partner’s office. For large awards that ForeignAssistance.gov hasn’t split yet, it read the description and moved <data value="44" data-k="ai:awards">44</data>, worth <data value="9895776056.0" data-k="ai:amount">$9.9B</data> in fiscal 2026, to <a href="../country/worldwide-or-regional/">Worldwide or regional</a>.</li>
-<li><b>Matches.</b> It reviewed every possible match between an announcement and an award.</li>
+<li><b>Matches.</b> It reviewed every possible match between an announcement and an award. It also listed awards the rules had missed, which entries show as possible matches.</li>
+<li><b>Short descriptions.</b> It wrote the ones on <a href="../announcements/not-on-the-list/">Not on the list</a>, from the official descriptions.</li>
 </ul>
 <p>No AI wrote, changed or estimated an amount.</p>
 </section>
@@ -97,7 +99,7 @@
 <section>
 <h2>Common questions</h2>
 <h3>Why is “new money” less than what was obligated?</h3>
-<p>Obligations count everything an account committed. New money counts only what can be tied to an award: <data value="0.5555448537084606" data-k="traced">56%</data> of fiscal 2026’s obligations. The rest covers staff, buildings, transfers to other agencies and records that don’t name an award.</p>
+<p>Obligations count everything an account committed. New money counts only what the account reports tie to an award. For fiscal 2026 that is <data value="0.5555448537084606" data-k="traced">56%</data> of obligations, after what was taken back from earlier awards. For the rest, the reports name no award. Salaries, rent and money passed to other agencies, for example, aren’t awards.</p>
 <h3>Why is the year before shown in some places only?</h3>
 <p>By month and by partner, the two years compare well. By country they don’t yet: the government has split most of fiscal 2025’s awards by country and few of fiscal 2026’s, so nearly every country would look as if it had lost money.</p>
 <h3>Why does an award show two amounts?</h3>
@@ -111,35 +113,37 @@
 </section>
 <section>
 <h2>Words used here</h2>
-<dl><dt>Account not reported yet</dt><dd>The award is public, but the agency hasn’t said which account pays for it. Until it does, the totals for a full year leave it out.</dd>
+<dl><dt>Account not reported yet</dt><dd>The award is public, but the agency hasn’t said which account pays for it. It may turn out to be an account outside this tracker. Until we know, the totals for a full year leave it out.</dd>
 <dt>Awarded</dt><dd>We found the award, or awards, and they hold at least 80% of the announced amount.</dd>
 <dt>Being checked</dt><dd>An AI found an award that may belong to this entry and wasn’t sure. A person has to decide.</dd>
 <dt>Carried over</dt><dd>Money from earlier years that was still on the account’s books when fiscal 2026 began.</dd>
 <dt>Continuing</dt><dd>A change to an award that already existed.</dd>
+<dt>Cover ended</dt><dd>Insurance that ended or shrank. No money was taken back.</dd>
 <dt>Fiscal 2026</dt><dd>The government’s year, from 1 October 2025 to 30 September 2026.</dd>
 <dt>How awards are matched</dt><dd>Rules compare each announcement’s recipient, amount, country and date with the award records. An AI then reviews every possible match. No person has checked the matches yet.</dd>
 <dt>Insurance</dt><dd>Cover the Development Finance Corporation provides against losses abroad. The amount is the size of the cover, not money spent.</dd>
 <dt>Left</dt><dd>Money the account has not yet committed, on the date shown.</dd>
-<dt>Moved from USAID</dt><dd>An award USAID signed and the State Department took over. We don’t count it as new.</dd>
+<dt>Moved from USAID</dt><dd>The State Department took over an award USAID had signed and gave it a new number. The old number goes down by the same amount. We count neither side: it isn’t new money, and nothing was taken back.</dd>
 <dt>New</dt><dd>The first entry for this award in federal records.</dd>
+<dt>New number</dt><dd>The agency closed one award and signed another for the same work and the same amount. We count neither side.</dd>
 <dt>Newly obligated</dt><dd>The total for awards that gained money during the year.</dd>
 <dt>No award found yet</dt><dd>No award in the records matches this entry. Some take weeks to appear.</dd>
 <dt>No deadline</dt><dd>Congress let this money stay available until it is used.</dd>
-<dt>Obligated</dt><dd>Legally committed to a specific grant, contract or agreement.</dd>
+<dt>Obligated</dt><dd>Legally committed, for example in a grant or a contract.</dd>
 <dt>Other money</dt><dd>Fees, repayments and payments from other accounts.</dd>
+<dt>Other news</dt><dd>A vote, a ruling, a report, a plan or a partnership. The list files it as a milestone, so we don’t look for an award.</dd>
 <dt>Partly awarded</dt><dd>We found awards for this entry, and they hold less than 80% of the announced amount so far.</dd>
 <dt>Partner</dt><dd>The organization an award goes to first. What it passes on to others isn’t shown.</dd>
 <dt>Past its deadline</dt><dd>The time for signing new awards has run out. This money can only adjust old ones.</dd>
 <dt>Placed by AI</dt><dd>A record names one place for each award, often the partner’s office, even for work in many countries. An AI read the largest awards the government hasn’t split yet, and counts that kind as “worldwide or regional”. No person has checked its choices yet.</dd>
 <dt>Possible match</dt><dd>An award that may belong to this entry. The match isn’t confirmed, so the entry’s label doesn’t count it.</dd>
-<dt>Program or agreement</dt><dd>The entry names a program or an agreement and no recipient, so there is no single award to look for.</dd>
+<dt>Program or agreement</dt><dd>The entry’s title names a program, an agreement or a response, not a recipient, so there is no single award to look for. Where an AI found awards that may belong to it, the entry shows them.</dd>
 <dt>Provided by Congress</dt><dd>New money Congress gave this account for fiscal 2026.</dd>
 <dt>Sorted by AI</dt><dd>ForeignAssistance.gov sorts awards by purpose, but it runs months behind. Until it catches up, AI picks a purpose from the award’s official description. No person has checked those choices yet.</dd>
 <dt>Taken back</dt><dd>Money removed from an award after it was committed, for example because the work ended early or cost less. Officials call this deobligation.</dd>
 <dt>The year it expires</dt><dd>The last day for signing new awards with this money is 30 September of that year.</dd>
 <dt>Traced to an award</dt><dd>Money we can follow from an account to a named award in federal records.</dd>
 <dt>U.S. share per year</dt><dd>What the agreement says the United States means to provide, divided by its years. A plan, not an award.</dd>
-<dt>Vote, ruling or report</dt><dd>There is no money to match.</dd>
 <dt>Why $11.2 trillion?</dt><dd>It counts payments from one government fund to another, so it is larger than the roughly $7 trillion people usually hear.</dd>
 <dt>Why two amounts?</dt><dd>Agencies report award amounts in two places, on different schedules. We show both, with their dates.</dd>
 </dl>

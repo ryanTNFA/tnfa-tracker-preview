@@ -97,7 +97,7 @@ const tracker = (() => {
   // An exact name, short name or code comes first, with its group. Then each group in turn, the most money or the newest
   // first. Other sources' names for the same thing count from three letters on.
   const matches = (all, typed) => {
-    const asked = typed.split(" "), from = typed.length > 2 ? "all" : "own", order = ["Countries", "Accounts", "Partners", "Announcements"];
+    const asked = typed.split(" "), from = typed.length > 2 ? "all" : "own", order = ["Countries", "Accounts", "Partners", "Announcements", "Pages"];
     const found = all.map(e => ({ e, exact: e.exact.includes(typed) }))
       .filter(m => m.exact || asked.every(a => m.e[from].some(w => w.startsWith(a))))
       .sort((a, b) => b.exact - a.exact);
