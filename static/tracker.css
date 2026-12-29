@@ -99,8 +99,21 @@ figcaption i { margin-right: 9px; border-radius: 2px; vertical-align: -1px }
 .k-peace { background: var(--peace); fill: var(--peace) } .k-democracy { background: var(--democracy); fill: var(--democracy) } .k-other { background: var(--past); fill: var(--past) }
 .quiet { background: #f3efe6 } .s1 { background: #e3ecf6 } .s2 { background: #b9d1ea } .s3 { background: #7daad8 } .s4 { background: #3a78bb } .s5 { background: #143f70 }
 section + section { margin-top: 34px }
-.scale + .stats, .top + .stats { margin-top: 26px }
+.scale + .flows, .top + .stats { margin-top: 26px }
+.soft { background: var(--soft) } .economic { background: var(--economic) } .gone { background: #fff; border: 1.5px dashed var(--field) }
+/* three measures, three years: this year in full color */
+.flows .three { gap: 26px 44px; margin-top: 14px }
+.flows .three p b { display: block; font-size: 40px; line-height: 1.15; letter-spacing: -.8px } .flows .three p span { color: var(--muted) }
+.flows .bars { margin-top: 10px } .flows .then { margin-top: 18px } .flows .bars.by-year li { grid-template-columns: 88px minmax(0, 1fr) 62px; gap: 0; padding: 3px 0; font-size: 15px } .flows .by-year .name { padding: 0; color: var(--muted); white-space: nowrap }
+.flows .by-year .track { grid-area: auto } .flows .by-year .track span { height: 13px } .track .before { opacity: .45 }
+/* what is unobligated, each part with its reason */
+.reasons { margin-top: 10px }
+.reasons li { display: grid; grid-template-columns: 13px 226px 74px minmax(0, 1fr); gap: 0 14px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--rule) } .reasons li:first-child { border: 0 }
+.reasons i { align-self: start; margin-top: 6px } .reasons h3 { font-size: 16px; line-height: 1.5 } .reasons b { text-align: right; font-variant-numeric: tabular-nums } .reasons p { color: var(--muted) }
+.reasons .apart { margin-top: 8px; border-top: 1.5px dashed var(--line) }
+.lens { margin-top: 14px } .lens .key + ul { margin-top: 6px }
 .stats, .amounts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px }
+.stats.four { grid-template-columns: repeat(4, minmax(0, 1fr)) } .stats.four b { font-size: 34px }
 .stats b, .amounts b { display: block; font-size: 40px; line-height: 1.15; letter-spacing: -.8px }
 .stats span, .amounts span { color: var(--muted) }
 .deadline { margin-top: 12px }
@@ -220,6 +233,10 @@ thead th { color: var(--muted) }
 .ticked .track { height: 20px; padding-top: 3px }
 .ticked .track i { position: absolute; top: 0; width: 3px; height: 20px; margin-left: -1px; border-radius: 1px; background: var(--ink); box-shadow: 0 0 0 1.5px #fff }
 .wide-names li { grid-template-columns: 340px minmax(0, 1fr) 82px }
+.pairs.yearly li { grid-template-columns: 340px minmax(0, 1fr) 82px 104px } .yearly .track i { background: var(--economic) } .key .appropriated { background: var(--economic) }
+.own li > p { grid-column: 1 / -1; color: var(--muted); font-size: 14px; line-height: 1.35 }
+.accounts.years li, .accounts.last-year li { grid-template-columns: 170px minmax(0, 1fr) 82px 104px } .accounts small { text-align: right; font-variant-numeric: tabular-nums } .last-year .name time { white-space: normal }
+.study section > p:not(.then) { max-width: 84ch } .study section > p { margin-top: 8px } .study h3 { margin-top: 20px } .study .key { margin-top: 12px }
 .moves li { display: grid; grid-template-columns: 340px minmax(0, 1fr) 78px 82px; align-items: center; padding: 7px 0 }
 .moves + h3 { margin-top: 18px } .key + h3 { margin-top: 16px }
 .span { position: relative; height: 16px; margin: 0 9px }
@@ -243,7 +260,7 @@ thead th { color: var(--muted) }
 .dot { position: absolute; top: 50%; border-radius: 50%; background: var(--later); box-shadow: 0 0 0 1.5px #fff; transform: translate(-50%, -50%) }
 
 /* months, days, the strip of recent days */
-.switch, .chips { display: flex; flex-wrap: wrap; gap: 8px }
+.switch, .chips { display: flex; flex-wrap: wrap; gap: 8px } .headed .switch { margin: 4px 0 }
 .switch button, .chips button { padding: 4px 14px; border: 1px solid var(--field); border-radius: 17px; background: #fff; font-size: 15px; cursor: pointer }
 .switch [aria-pressed=true], .chips [aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: #fff }
 .chips b { font-weight: 500; opacity: .8 }
@@ -358,6 +375,7 @@ footer p + p { margin-top: 4px }
   .scale { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px } h1 { font-size: 34px } .bar { gap: 18px } #screens { gap: 18px }
 }
 @media (max-width: 900px) {
+  .pairs.yearly li { grid-template-columns: 240px minmax(0, 1fr) 78px 100px } .reasons li { grid-template-columns: 13px 190px 66px minmax(0, 1fr) } .flows .three { gap: 26px 28px } .flows .bars.by-year li { grid-template-columns: 84px minmax(0, 1fr) 58px }
   .pairs li, .wide-names li { grid-template-columns: 240px minmax(0, 1fr) 78px 74px } .wide-names li { grid-template-columns: 240px minmax(0, 1fr) 78px } .pairs.plain li { grid-template-columns: 300px minmax(0, 1fr) 78px }
   .moves li { grid-template-columns: 220px minmax(0, 1fr) 74px 78px } .lag li { grid-template-columns: 210px minmax(0, 1fr) 130px 76px }
   .flow { grid-template-columns: minmax(0, 250px) minmax(0, 1fr) minmax(0, 270px) } .three-up { columns: 2 } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) }
@@ -370,7 +388,7 @@ footer p + p { margin-top: 4px }
   .wide-map { display: none } .phone-map { display: block }
   .flow { grid-template-columns: 36% minmax(0, 1fr) 40% } .flow li { font-size: 13px } .flow li b { display: none } .flow .from li { padding-right: 7px } .flow .to li { padding-left: 7px }
   .flow li span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden }
-  .pairs li, .pairs.plain li, .wide-names li, .moves li { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; padding: 9px 0 }
+  .pairs li, .pairs.plain li, .pairs.yearly li, .wide-names li, .moves li { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; padding: 9px 0 } .own li > p { grid-row: 3 }
   .pairs .track, .moves .span { grid-row: 2; grid-column: 1 / -1 } .pairs b, .moves b { font-size: 15px }
   .lag li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 9px 0 } .lag .axis { padding: 0 } .lag .axis > span:first-child, .lag li > small { display: none } .lag .axis > small:last-child { display: block; grid-area: 1 / 2 }
   .lag .track { grid-row: 2; grid-column: 1 / -1; height: 40px; margin: 2px 16px 0 } .lag .axis .track { height: 24px }
@@ -406,16 +424,18 @@ footer p + p { margin-top: 4px }
   #found [role=option] { min-height: 48px; padding: 11px 0; border-top: 1px solid var(--rule) }
   #found [aria-selected=true] { background: none }
   .scale { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 24px 0 22px }
-  .stats { grid-template-columns: minmax(0, 1fr); gap: 12px }
+  .flows .three { gap: 20px } .flows .three p { display: grid; grid-template-columns: 122px minmax(0, 1fr); align-items: baseline } .flows .three p b { font-size: 26px; letter-spacing: -.4px } .flows .bars { margin-top: 4px } .flows .bars.by-year li { grid-template-columns: 90px minmax(0, 1fr) 62px }
+  .reasons li { grid-template-columns: 13px minmax(0, 1fr) auto; gap: 2px 10px } .reasons p { grid-column: 2 / -1 }
+  .stats, .stats.four { grid-template-columns: minmax(0, 1fr); gap: 12px }
   .stats p { display: grid; grid-template-columns: 122px minmax(0, 1fr); align-items: baseline }
-  .stats b { font-size: 26px; letter-spacing: -.4px }
+  .stats b, .stats.four b { font-size: 26px; letter-spacing: -.4px }
   .segments { height: 17px; font-size: 0 }
   .deadline ul { display: block; margin-top: 8px; color: var(--ink) }
   .deadline li { padding: 5px 0 }
   .deadline li b { flex: none; position: static; width: auto; height: auto; margin-left: auto; clip-path: none; font-variant-numeric: tabular-nums }
   .wide { display: none }
   .accounts li, .bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 14px; padding: 8px 0 }
-  .parts, .track { grid-area: 2 / 1 / 3 / 3 }
+  .parts, .track { grid-area: 2 / 1 / 3 / 3 } .accounts.years li, .accounts.last-year li { grid-template-columns: minmax(0, 1fr) auto auto } .years .parts, .last-year .parts { grid-area: 2 / 1 / 3 / 4 }
   .track span { height: 11px } .parts { height: 12px }
   .lead { margin-top: 12px; font-size: 18px } .lead b { flex-basis: 100%; font-size: 42px }
   .then, .where { font-size: 17px }
@@ -425,5 +445,5 @@ footer p + p { margin-top: 4px }
   .awards .tags { display: contents } .awards .tag { order: 4 }
   .amounts { grid-template-columns: minmax(0, 1fr); gap: 18px } .amounts b { font-size: 34px }
 }
-@media (scripting: none) { .tabs, .chips { display: none } [role=tabpanel][hidden] { display: block !important } .filtered main { visibility: visible } .no-script { display: block; margin-top: 18px } .icon, #search { display: none } #screens { display: flex } }
+@media (scripting: none) { .tabs, .chips, .switch { display: none } .lens[hidden] { display: block !important } .lens h3.vh { position: static; width: auto; height: auto; margin: 22px 0 0; clip-path: none } [role=tabpanel][hidden] { display: block !important } .filtered main { visibility: visible } .no-script { display: block; margin-top: 18px } .icon, #search { display: none } #screens { display: flex } }
 @media (forced-colors: active) { i, .track span, .segments span, .parts span, .split span, .plot span, .ribbons, .map, .lanes { forced-color-adjust: none } }

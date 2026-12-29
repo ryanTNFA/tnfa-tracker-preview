@@ -11,12 +11,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23cdd4df' d='M1 1h6v6H1zM9 1h6v6H9zM9 9h6v6H9z'/%3E%3Cpath fill='%231f5c9e' d='M1 9h6v6H1z'/%3E%3C/svg%3E">
 <link rel="preload" href="../static/fonts/newsreader-normal-400600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../static/fonts/inter-normal-300700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../static/tracker.css?v=e455baef21">
+<link rel="stylesheet" href="../static/tracker.css?v=7cb0ee0420">
 <script>try{if(localStorage.getItem("tracker-preview")==="fb014b0b922bd3988b5e42fc017f4ded3590486ba60c627eb68d2005a56c6ddb")document.documentElement.classList.remove("covered")}catch(e){}</script>
-<script src="../static/cover.js?v=e455baef21" defer></script>
-<script src="../static/tracker.js?v=e455baef21" defer></script>
+<script src="../static/cover.js?v=7cb0ee0420" defer></script>
+<script src="../static/tracker.js?v=7cb0ee0420" defer></script>
 </head>
-<body data-root="../" data-stamp="e455baef21">
+<body data-root="../" data-stamp="7cb0ee0420">
 <div id="cover">
 <form data-hash="fb014b0b922bd3988b5e42fc017f4ded3590486ba60c627eb68d2005a56c6ddb">
 <h1>Foreign assistance tracker</h1>
@@ -56,9 +56,9 @@
 </section>
 <section>
 <h2>Where the numbers come from</h2>
-<p>What was obligated, awarded or taken back comes from <a href="https://www.usaspending.gov/">USAspending.gov</a>, where federal agencies must publish their spending. What was announced comes from the announcements. The tracker uses three sets of USAspending’s records, and each has its own delay.</p>
+<p>What was appropriated, obligated and paid out comes from <a href="https://www.usaspending.gov/">USAspending.gov</a>, where federal agencies must publish their spending. What Congress rescinded comes from the <a href="../unobligated/">laws themselves</a>, because USAspending shows appropriations with rescissions already taken off. What was announced comes from the announcements. The tracker uses three sets of USAspending’s records, and each has its own delay.</p>
 <ul class="sources">
-<li><b>Account balances</b> <span>What each account received from Congress, obligated and has left.</span> <small>To <time datetime="2026-09-30">30 September 2026</time></small></li>
+<li><b>Account balances</b> <span>What was appropriated to each account, what it obligated and paid out, and what is unobligated.</span> <small>To <time datetime="2026-09-30">30 September 2026</time></small></li>
 <li><b>Account reports</b> <span>How much each account put into each award.</span> <small>To <time datetime="2026-09-30">30 September 2026</time></small></li>
 <li><b>Award records</b> <span>Every change to every award, with its date.</span> <small>Contracts to <time datetime="2026-12-23">23 December 2026</time>, grants complete to <time datetime="2026-11-26">26 November 2026</time></small></li>
 </ul>
@@ -80,7 +80,7 @@
 <p>Four things to the data. Pages say so where they show it, and no person has checked its choices yet.</p>
 <ul class="plain-list">
 <li><b>Purpose.</b> It picked one for awards that ForeignAssistance.gov hasn’t sorted yet, from the award’s official description.</li>
-<li><b>Place.</b> A record names one place for each award, often the partner’s office. Of the awards that ForeignAssistance.gov hasn’t split yet, it read the official description of each one that gained or lost $100,000 or more. It left <data value="725" data-k="ai:kept">725</data> of the <data value="992" data-k="ai:read">992</data> where their records put them, because the description pointed nowhere else. Of those with new money in fiscal 2026, it moved <data value="157" data-k="ai:awards">157</data>, worth <data value="10472204189.49" data-k="ai:amount">$10.5B</data>, to <a href="../country/worldwide-or-regional/">Worldwide or regional</a>, because they cover several countries or name none. It moved <data value="18" data-k="ai:one:awards">18</data> more, worth <data value="66317835.77" data-k="ai:one:amount">$66.3M</data>, to the one other country their descriptions point to. It left <data value="1" data-k="unsure:awards">one</data>, worth <data value="201000000.0" data-k="unsure">$201.0M</data>, for a person to place. <data value="1" data-k="ai:own:cuba">One</data> award for <a href="../country/cuba/">Cuba</a> counts there, though ForeignAssistance.gov files it under a region. It last read new awards on <time datetime="2026-12-29">29 December 2026</time>. Until it reads again, a newer award counts at the place in its record.</li>
+<li><b>Place.</b> A record names one place for each award, often the partner’s office. Of the awards that ForeignAssistance.gov hasn’t split yet, it read the official description of each one that gained or lost $100,000 or more. It left <data value="725" data-k="ai:kept">725</data> of the <data value="992" data-k="ai:read">992</data> where their records put them, because the description pointed nowhere else. Of those with new obligations in fiscal 2026, it moved <data value="157" data-k="ai:awards">157</data>, worth <data value="10472204189.49" data-k="ai:amount">$10.5B</data>, to <a href="../country/worldwide-or-regional/">Worldwide or regional</a>, because they cover several countries or name none. It moved <data value="18" data-k="ai:one:awards">18</data> more, worth <data value="66317835.77" data-k="ai:one:amount">$66.3M</data>, to the one other country their descriptions point to. It left <data value="1" data-k="unsure:awards">one</data>, worth <data value="201000000.0" data-k="unsure">$201.0M</data>, for a person to place. <data value="1" data-k="ai:own:cuba">One</data> award for <a href="../country/cuba/">Cuba</a> counts there, though ForeignAssistance.gov files it under a region. It last read new awards on <time datetime="2026-12-29">29 December 2026</time>. Until it reads again, a newer award counts at the place in its record.</li>
 <li><b>Matches.</b> It reviewed every possible match between an announcement and an award. It also listed awards the rules had missed, which entries show as possible matches.</li>
 <li><b>Short descriptions.</b> It wrote the ones on <a href="../announcements/not-on-the-list/">Not on the list</a>, from the official descriptions.</li>
 </ul>
@@ -89,7 +89,8 @@
 <section>
 <h2>What the records can’t show</h2>
 <ul class="plain-list">
-<li><b>Payments, award by award.</b> The tracker shows what was committed, not what has been paid out.</li>
+<li><b>Payments, award by award.</b> The tracker shows what each account has paid out, and not yet what each award has.</li>
+<li><b>Why money is unobligated.</b> The records give amounts and deadlines. <a href="../unobligated/">What they show, and what others say about the reasons</a>.</li>
 <li><b>Who receives the money in the end.</b> A partner often passes part of an award on to others.</li>
 <li><b>Which awards carry out which agreement.</b> The government doesn’t link its health agreements to awards.</li>
 <li><b>The country, for much of the money.</b> Large awards cover many countries and are split later, if at all.</li>
@@ -98,57 +99,65 @@
 </section>
 <section>
 <h2>Common questions</h2>
-<h3>Why is “new money” less than what was obligated?</h3>
-<p>Obligations count everything an account committed. New money counts only what the account reports tie to an award. For fiscal 2026 that is <data value="0.5870546101206777" data-k="traced">59%</data> of obligations. For the rest, the reports name no award. Salaries, rent and money passed to other agencies, for example, aren’t awards.</p>
+<h3 id="one-percent">Isn’t foreign assistance 1% of the budget?</h3>
+<p>It has been, counted more widely. The <a href="https://www.pewresearch.org/short-reads/2025/02/06/what-the-data-says-about-us-foreign-aid/">Pew Research Center</a> put it at 1.2% of what the government spent in fiscal 2023. That counts every agency that spends money abroad, and some military aid. This tracker covers <data value="20" data-k="accounts">20</data> accounts and no military assistance, and those accounts obligated <data value="30621321138.36" data-k="obligated">$30.6B</data> in fiscal 2026, compared with <data value="47327328383.6" data-k="obligated:first">$47.3B</data> in fiscal 2024.</p>
+<h3>Why are “new obligations to awards” less than what was obligated?</h3>
+<p>Obligations count everything an account committed. New obligations to awards count only what the account reports tie to an award. For fiscal 2026 that is <data value="0.5870546101206777" data-k="traced">59%</data> of obligations. For the rest, the reports name no award. Salaries, rent and money passed to other agencies, for example, aren’t awards.</p>
 <h3>Why is the year before shown in some places only?</h3>
 <p>By month and by partner, the two years compare well. By country they don’t yet: the government has split most of fiscal 2025’s awards by country and few of fiscal 2026’s, so nearly every country would look as if it had lost money.</p>
 <h3>Why does an award show two amounts?</h3>
 <p>Agencies report award amounts in two places: the award’s own record, and the reports of the accounts that pay for it. The two can differ in timing, and sometimes in what they count. We show both, with their dates.</p>
 <h3>Do the two records agree?</h3>
-<p>Mostly. Yearly totals here come from account reports. For <data value="0.06960663852688104" data-k="unconfirmed">7%</data> of fiscal 2026’s new money, the award’s own record shows nothing added that year. Most of it is in older USAID awards, and the records don’t say why. Yearly totals also count <data value="2" data-k="renumbered">two</data> awards, worth <data value="56666660.0" data-k="renumbered:amount">$56.7M</data>, that only moved to a new number: the account reports show what the new number gained, and not what the old one lost.</p>
+<p>Mostly. Yearly totals here come from account reports. For <data value="0.06960663852688107" data-k="unconfirmed">7%</data> of fiscal 2026’s new obligations, the award’s own record shows nothing added that year. Most of it is in older USAID awards, and the records don’t say why. Yearly totals also count <data value="2" data-k="renumbered">two</data> awards, worth <data value="56666660.0" data-k="renumbered:amount">$56.7M</data>, that only moved to a new number: the account reports show what the new number gained, and not what the old one lost.</p>
 <h3>Why is the government’s total so large?</h3>
 <p>It counts payments from one government fund to another, so it is larger than the roughly $7 trillion people usually hear.</p>
-<h3>Does money past its deadline disappear?</h3>
-<p>It can’t pay for new awards. For five more years it can adjust old ones, and then what is left is canceled.</p>
+<h3>Is rescinded money the same as unobligated money?</h3>
+<p>No. Rescinded money was canceled by Congress in a law, so agencies no longer have it. Unobligated money is still on an account’s books. Most of it can still be obligated, and some has expired.</p>
+<h3>Does expired money disappear?</h3>
+<p>Not at once. It can’t pay for new awards. For five more years it can adjust old ones, and then what remains is canceled.</p>
 <h3>I found a mistake. What now?</h3>
 <p>Write to <a href="mailto:contact@thenewforeignassistance.org">contact@thenewforeignassistance.org</a> with the page’s address. If the mistake is in the government’s record, we can’t change it, but we can say so.</p>
 </section>
 <section>
 <h2>Words used here</h2>
 <dl><dt>Account not reported yet</dt><dd>The award is public, but the agency hasn’t said which account pays for it. It may turn out to be an account outside this tracker. Until we know, the totals for a full year leave it out.</dd>
+<dt>Appropriated</dt><dd>Approved by Congress for the fiscal year. Money Congress rescinded that year is already taken off, and money moved from one account to another counts where it ended up.</dd>
+<dt>Available</dt><dd>Everything agencies could obligate during the year: new appropriations, money carried over from earlier years that hadn’t expired, and other money such as fees and repayments.</dd>
 <dt>Awarded</dt><dd>We found the award, or awards, and they hold at least 80% of the announced amount.</dd>
 <dt>Being checked</dt><dd>An AI found an award that may belong to this entry and wasn’t sure. A person has to decide.</dd>
-<dt>Cancels out</dt><dd>The same amount was added to this award and taken back within 60 days, often to change which account pays. The award ends up where it was, so we count neither side.</dd>
-<dt>Carried over</dt><dd>Money from earlier years that was still on the account’s books when fiscal 2026 began.</dd>
+<dt>Cancels out</dt><dd>The same amount was added to this award and removed within 60 days, often to change which account pays. The award ends up where it was, so we count neither side.</dd>
+<dt>Carried over</dt><dd>Money from earlier years that was still on an account’s books when the year began, and money that came back from earlier years’ awards since.</dd>
 <dt>Continuing</dt><dd>A change to an award that already existed.</dd>
-<dt>Cover ended</dt><dd>Insurance that ended or shrank. No money was taken back.</dd>
+<dt>Cover ended</dt><dd>Insurance that ended or shrank. No money was de-obligated.</dd>
+<dt>De-obligated</dt><dd>Removed from an award after it was committed, for example because the work ended early or cost less. Yearly totals come from account reports, which can differ from an award’s own record.</dd>
+<dt>Doesn’t expire</dt><dd>Congress made this money available until it is used. Officials call it no-year money.</dd>
+<dt>Expired</dt><dd>The deadline for obligating this money has passed. It can’t pay for new awards. For five more years it can adjust old ones, and then what remains is canceled.</dd>
 <dt>Fiscal 2026</dt><dd>The government’s year, from 1 October 2025 to 30 September 2026.</dd>
 <dt>How awards are matched</dt><dd>Rules compare each announcement’s recipient, amount, country and date with the award records. An AI then reviews every possible match. No person has checked the matches yet.</dd>
 <dt>Insurance</dt><dd>Cover the Development Finance Corporation provides against losses abroad. The amount is the size of the cover, not money spent.</dd>
-<dt>Left</dt><dd>Money the account has not yet committed, on the date shown.</dd>
-<dt>Moved from USAID</dt><dd>The State Department took over an award USAID had signed and gave it a new number. The old number goes down by the same amount. We count neither side: it isn’t new money, and nothing was taken back.</dd>
+<dt>Moved from USAID</dt><dd>The State Department took over an award USAID had signed and gave it a new number. The old number goes down by the same amount. We count neither side: nothing new was obligated, and nothing was de-obligated.</dd>
 <dt>New</dt><dd>The first entry for this award in federal records.</dd>
 <dt>New number</dt><dd>The agency closed one award and signed another for the same work and the same amount. We count neither side.</dd>
 <dt>Newly obligated</dt><dd>The total for awards that gained money during the year, from account reports. An award’s own record can show a different amount or date.</dd>
 <dt>No award found yet</dt><dd>No award in the records matches this entry. Some take weeks to appear.</dd>
-<dt>No deadline</dt><dd>Congress let this money stay available until it is used.</dd>
-<dt>Obligated</dt><dd>Legally committed, for example in a grant or a contract.</dd>
+<dt>Obligated</dt><dd>Legally committed, for example in a grant or a contract. An obligation is a commitment to pay, not a payment.</dd>
 <dt>Other money</dt><dd>Fees, repayments and payments from other accounts.</dd>
 <dt>Other news</dt><dd>A vote, a ruling, a report, a plan or a partnership. The list files it as a milestone, so we don’t look for an award.</dd>
+<dt>Paid out</dt><dd>Cash that has left the Treasury. Officials call this outlays. A payment often follows the obligation it pays for by months or years, so a year’s payments and its obligations differ.</dd>
 <dt>Partly awarded</dt><dd>We found awards for this entry, and they hold less than 80% of the announced amount so far.</dd>
 <dt>Partner</dt><dd>The organization an award goes to first. What it passes on to others isn’t shown.</dd>
-<dt>Past its deadline</dt><dd>The time for signing new awards has run out. This money can only adjust old ones.</dd>
 <dt>Placed by AI</dt><dd>A record names one place for each award, often the partner’s office. An AI read the descriptions of awards of $100,000 or more that the government hasn’t split yet. It counts work in several countries, or in none it names, as “worldwide or regional”, and work in one other country there. No person has checked its choices yet.</dd>
+<dt>Pocket rescission</dt><dd>A request to Congress to cancel money, sent so close to the money’s deadline that it expires before Congress has to act. The Government Accountability Office says the law doesn’t allow this. The White House says it does.</dd>
 <dt>Possible match</dt><dd>An award that may belong to this entry. The match isn’t confirmed, so the entry’s label doesn’t count it.</dd>
 <dt>Program or agreement</dt><dd>The entry’s title names a program, an agreement or a response, not a recipient, so there is no single award to look for. Where an AI found awards that may belong to it, the entry shows them.</dd>
-<dt>Provided by Congress</dt><dd>New money for this account in fiscal 2026. Older money that Congress canceled the same year is taken off, and money moved from one account to another counts where it ended up.</dd>
 <dt>Recipients not named</dt><dd>The public record gives a stand-in instead of a name, such as “miscellaneous foreign awardees” or “domestic awardees (undisclosed)”. We show the money and don’t guess who received it.</dd>
+<dt>Rescinded</dt><dd>Canceled by Congress in a law. Rescinded money is gone, so it isn’t part of what is available or unobligated.</dd>
 <dt>Shared with other accounts</dt><dd>Other accounts also pay for this award. The amount is for the whole award, not for this account’s part of it.</dd>
 <dt>Sorted by AI</dt><dd>ForeignAssistance.gov sorts awards by purpose, but it runs months behind. Until it catches up, AI picks a purpose from the award’s official description. No person has checked those choices yet.</dd>
-<dt>Taken back</dt><dd>Money removed from an award after it was committed, for example because the work ended early or cost less. Officials call this deobligation. Yearly totals come from account reports, which can differ from an award’s own record.</dd>
-<dt>The year it expires</dt><dd>The last day for signing new awards with this money is 30 September of that year.</dd>
+<dt>The year it expires</dt><dd>The last day for obligating this money in new awards is 30 September of that year.</dd>
 <dt>Traced to an award</dt><dd>Money we can follow from an account to a named award in federal records.</dd>
 <dt>U.S. share per year</dt><dd>What the agreement says the United States means to provide, divided by its years. A plan, not an award.</dd>
+<dt>Unobligated</dt><dd>Not obligated on the date shown. Officials call this the unobligated balance. It includes expired money, which can’t pay for new awards.</dd>
 <dt>Why $11.2 trillion?</dt><dd>It counts payments from one government fund to another, so it is larger than the roughly $7 trillion people usually hear.</dd>
 <dt>Why two amounts?</dt><dd>Agencies report award amounts in two places: the award’s own record, and the reports of the accounts that pay for it. The two can differ in timing, and sometimes in what they count. We show both, with their dates.</dd>
 </dl>
@@ -157,7 +166,7 @@
 </main>
 <footer>
 <div class="wrap">
-<p>What was obligated, awarded or taken back comes from <a href="https://www.usaspending.gov/">USAspending.gov</a>, the government’s own record of its spending. What was announced comes from the announcements. Contracts run to <time datetime="2026-12-23">23 December 2026</time>, grants are complete to <time datetime="2026-11-26">26 November 2026</time>, and account balances run to <time datetime="2026-09-30">30 September 2026</time>.</p>
+<p>What was appropriated, obligated and paid out comes from <a href="https://www.usaspending.gov/">USAspending.gov</a>, the government’s own record of its spending. What was announced comes from the announcements. Contracts run to <time datetime="2026-12-23">23 December 2026</time>, grants are complete to <time datetime="2026-11-26">26 November 2026</time>, and account balances run to <time datetime="2026-09-30">30 September 2026</time>.</p>
 <p><a href="../about/">How this works, and common questions</a>. Found a mistake? Write to <a href="mailto:contact@thenewforeignassistance.org">contact@thenewforeignassistance.org</a>.</p>
 </div>
 </footer>
