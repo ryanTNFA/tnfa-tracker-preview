@@ -132,6 +132,7 @@ summary::after { content: ""; display: inline-block; width: 7px; height: 7px; ma
 .two + section, .three + section { margin-top: 36px }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 44px; margin-top: 36px }
 .three section { margin-top: 0 }
+.wrap > .then + section { margin-top: 34px } .lists { margin-top: 32px } .lists + .three { margin-top: 14px }
 .three .bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 0; padding: 5px 0 }
 .three .track { grid-row: 2; grid-column: 1 / -1 } .three .track span { height: 10px }
 .bars { margin-top: 8px }
@@ -302,10 +303,14 @@ polyline { fill: none; stroke: var(--later); stroke-width: 2.5; vector-effect: n
 .entry { border-top: 1px solid var(--rule) } .entry:last-child { border-bottom: 1px solid var(--rule) }
 .entry > summary { display: grid; grid-template-columns: 106px minmax(0, 1fr) 190px 168px 180px; align-items: center; gap: 0 14px; padding: 11px 0; color: var(--ink); text-decoration: none }
 .entry > summary::after { display: none }
+.heads { display: grid; grid-template-columns: 106px minmax(0, 1fr) 190px 168px 180px; gap: 0 14px; padding: 8px 0 6px; color: var(--muted); font-size: 14px }
+.entry .name { padding-right: 20px } .entry .name::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 -16px 3px 9px; border: solid var(--link); border-width: 0 2px 2px 0; transform: rotate(45deg) } .entry[open] .name::after { margin-bottom: -1px; transform: rotate(225deg) }
+.entry .amount::before { content: "Announced: " } .entry .result b::before { content: "Awarded so far: "; font-weight: 400 }
+@media (min-width: 761px) { .entry .amount::before, .entry .result b::before { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap } }
 .entry > summary:hover .name { text-decoration: underline; text-underline-offset: 3px }
 .entry time, .entry .amount { color: var(--muted) } .entry .name { font-weight: 600 } .entry .result { line-height: 1.3 } .entry .result small { display: block }
 .entry .tag { justify-self: start; cursor: inherit } .entry[open] > summary { padding-bottom: 6px }
-.opened { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 48px; margin: 12px 0 24px 120px } .opened h3 + p { margin-top: 5px } .opened .ours { margin-top: 8px }
+.opened { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 48px; margin: 12px 0 24px 120px } .opened h3 + p { margin-top: 5px } .opened .ours, .opened .beside { margin-top: 8px }
 .chosen { padding: 9px 16px; margin-bottom: 12px; border-radius: 8px; background: #eef4fb }
 .chosen button, .clear { padding: 0; border: 0; background: none; color: var(--link); text-decoration: underline; cursor: pointer }
 
@@ -356,7 +361,7 @@ footer p + p { margin-top: 4px }
   .pairs li, .wide-names li { grid-template-columns: 240px minmax(0, 1fr) 78px 74px } .wide-names li { grid-template-columns: 240px minmax(0, 1fr) 78px } .pairs.plain li { grid-template-columns: 300px minmax(0, 1fr) 78px }
   .moves li { grid-template-columns: 220px minmax(0, 1fr) 74px 78px } .lag li { grid-template-columns: 210px minmax(0, 1fr) 130px 76px }
   .flow { grid-template-columns: minmax(0, 250px) minmax(0, 1fr) minmax(0, 270px) } .three-up { columns: 2 } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .entry > summary { grid-template-columns: 100px minmax(0, 1fr) 122px 112px 174px } .opened { margin-left: 0 }
+  .entry > summary, .heads { grid-template-columns: 100px minmax(0, 1fr) 122px 112px 174px } .opened { margin-left: 0 }
   .views > div { overflow-x: auto; scrollbar-width: none } .views > div::-webkit-scrollbar { display: none }
 }
 @media (max-width: 760px) {
@@ -369,13 +374,16 @@ footer p + p { margin-top: 4px }
   .pairs .track, .moves .span { grid-row: 2; grid-column: 1 / -1 } .pairs b, .moves b { font-size: 15px }
   .lag li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 9px 0 } .lag .axis { padding: 0 } .lag .axis > span:first-child, .lag li > small { display: none } .lag .axis > small:last-child { display: block; grid-area: 1 / 2 }
   .lag .track { grid-row: 2; grid-column: 1 / -1; height: 40px; margin: 2px 16px 0 } .lag .axis .track { height: 24px }
+  .stack table, .stack tbody { display: block } .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .stack tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 12px; padding: 8px 0; border-bottom: 1px solid var(--rule) } .stack th, .stack td { padding: 0; border: 0 } .stack th { grid-column: 1 / 3 }
+  .stack td { grid-column: 1 / -1; color: var(--muted); font-size: 14px } .stack .n:last-child { grid-area: 1 / 3; color: var(--ink); font-size: 15px } .stack .on { grid-area: 2 / 2; text-align: left } .stack .on::before { content: "day " } .stack td:has(+ .on) { grid-column: 1 }
   .ledger { grid-template-columns: minmax(0, 1fr); gap: 6px } .ledger > div { margin-bottom: 14px }
   .plot { height: 230px; margin-left: 38px } .names { margin-left: 38px; font-size: 12px } .names li:nth-child(even) { visibility: hidden } .names li { white-space: nowrap } .names li:first-child { display: flex; justify-content: flex-end }
   .days { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px } .busy li { grid-template-columns: minmax(0, 1fr) auto } .busy span { grid-row: 2; grid-column: 1 / -1 }
   .strip { height: 140px } .strip i { left: 0; right: 0 }
   .tabs { gap: 0 22px } .tabs button { flex-basis: 100%; text-align: left; border: 0; border-left: 3px solid transparent; padding: 8px 0 8px 12px; margin: 0 } .tabs { padding-bottom: 6px }
   .entries li { display: flex; flex-wrap: wrap; gap: 6px 12px } .entries .name { flex: 1 1 100%; order: -1 }
-  .entry > summary { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 13px 0 } .entry .name { order: -1; flex: 1 1 100% } .entry .result:empty { display: none } .entry .result small { display: inline }
+  .heads { display: none } .entry > summary { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 13px 0 } .entry .name { order: -1; flex: 1 1 100% } .entry .result:empty { display: none } .entry .result small { display: inline }
   .opened { grid-template-columns: minmax(0, 1fr) } .filters label { display: flex; flex: 1 1 100%; justify-content: space-between; align-items: center } .filters select { width: 68%; max-width: none; height: 44px }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 10px } .cards a { display: flex; align-items: baseline; gap: 12px; padding: 11px 16px } .cards b { flex: 0 0 96px; font-size: 21px }
   .sources li { grid-template-columns: minmax(0, 1fr) } .sources small { grid-column: 1 } .adds li { grid-template-columns: 96px minmax(0, 1fr) auto } .dated li { grid-template-columns: 148px minmax(0, 1fr) auto }

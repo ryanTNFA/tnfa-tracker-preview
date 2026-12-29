@@ -96,14 +96,24 @@ const tracker = (() => {
 
   // An exact name, short name or code comes first, with its group. Then each group in turn, the most money or the newest
   // first. Other sources' names for the same thing count from three letters on.
-  const matches = (all, typed) => {
-    const asked = typed.split(" "), from = typed.length > 2 ? "all" : "own", order = ["Countries", "Accounts", "Partners", "Announcements", "Pages"];
-    const found = all.map(e => ({ e, exact: e.exact.includes(typed) }))
-      .filter(m => m.exact || asked.every(a => m.e[from].some(w => w.startsWith(a))))
-      .sort((a, b) => b.exact - a.exact);
-    const has = group => found.some(m => m.exact && m.e.group === group);
+  const grouped = found => {
+    const order = ["Countries", "Accounts", "Partners", "Announcements", "Pages"], has = group => found.some(m => m.exact && m.e.group === group);
     const groups = order.filter(group => found.some(m => m.e.group === group)).sort((a, b) => has(b) - has(a));
     return groups.map(group => [group, found.filter(m => m.e.group === group).slice(0, groups.length > 1 ? 5 : 12)]);
+  };
+  const matches = (all, typed) => {
+    const asked = typed.split(" "), from = typed.length > 2 ? "all" : "own";
+    return grouped(all.map(e => ({ e, exact: e.exact.includes(typed) }))
+      .filter(m => m.exact || asked.every(a => m.e[from].some(w => w.startsWith(a))))
+      .sort((a, b) => b.exact - a.exact));
+  };
+  // Where nothing has every word typed: what one of the words names, and what has the most of them. "unicef money" finds UNICEF.
+  const SMALL = new Set("the and for how what which who why did does was were has have are into with from that this".split(" "));
+  const closest = (all, typed) => {
+    const asked = typed.split(" ").filter(a => a.length > 2 && !SMALL.has(a));
+    const near = all.map(e => ({ e, exact: asked.some(a => e.exact.includes(a)), n: asked.filter(a => e.all.some(w => w.startsWith(a))).length }));
+    const most = Math.max(...near.map(m => m.n));
+    return most ? grouped(near.filter(m => m.exact || m.n === most).sort((a, b) => b.exact - a.exact || b.n - a.n)) : [];
   };
   const choose = n => {
     at = n;
@@ -116,8 +126,12 @@ const tracker = (() => {
   const look = async () => {
     const typed = plain(box.value);
     if (!typed) { said.textContent = ""; return shut(); }
-    let found;
-    try { found = matches(await known(), typed); } catch { return say("Search isn’t available right now."); }
+    let found, close = "";
+    try {
+      const all = await known();
+      found = matches(all, typed);
+      if (!found.length && (found = closest(all, typed)).length) close = "Nothing here has all of those words. The closest:";
+    } catch { return say("Search isn’t available right now."); }
     if (typed !== plain(box.value)) return;      // they typed on while the names were loading
     if (!found.length) { box.setAttribute("aria-expanded", "false"); return say(`Nothing here is called “${box.value.trim()}”. Try a country, an account or a partner.`); }
     options = [];
@@ -129,11 +143,12 @@ const tracker = (() => {
       });
       return make("div", { role: "group", "aria-labelledby": `group-${g}` }, make("div", { class: "group", id: `group-${g}` }, group), ...rows);
     }));
+    if (close) list.prepend(make("p", { class: "nothing", "aria-hidden": "true" }, close));
     list.hidden = false;
     list.scrollTop = 0;
     box.setAttribute("aria-expanded", "true");
     choose(0);
-    said.textContent = `${options.length} ${options.length === 1 ? "match" : "matches"}`;
+    said.textContent = `${close} ${options.length} ${options.length === 1 ? "match" : "matches"}`;
   };
   const screen = open => {               // on a phone, search takes the whole screen
     page.classList.toggle("searching", open);
