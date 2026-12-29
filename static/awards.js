@@ -40,7 +40,7 @@
       .then(() => { copied.textContent = "Copied"; }, () => { copied.textContent = "Copy the address at the top of your browser"; }));
     const text = find(".official p", page), more = find(".official .term", page), stops = find(".official .note", page);
     const whole = () => { text.classList.remove("short"); more.hidden = true; if (stops) stops.hidden = false; };
-    if (!award.description) text.textContent = "The record gives no description.";
+    if (!award.description) text.textContent = award.private ? "Not shown here: the description of a small award like this one can name a private person." : "The record gives no description.";
     text.classList.add("short");
     more.addEventListener("click", whole);
     document.fonts.ready.then(() => { if (text.scrollHeight > text.clientHeight + 1) more.hidden = false; else whole(); });     // by then it is on the page
@@ -66,7 +66,7 @@
   const form = find("#filters"), rows = find("#rows"), more = find("#more"), count = find("#count"), one = find("#partner"), clear = find("#clear");
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], STEP = 50;
   const FLAGS = { new: "n", continuing: "c", taken_back: "b", moved_from_usaid: "m", replaced: "p", cancels_out: "o", cover_ended: "e", insurance: "i", not_reported: "r" };
-  const choices = ["country", "account", "label"], number_of = n => n.toLocaleString("en-US");
+  const choices = ["country", "account", "label"], order = form.elements.sort, number_of = n => n.toLocaleString("en-US");
   const heading = find("#changes h1"), whole = { heading: [...heading.childNodes], title: document.title };
   let names = null, every = null, partner = asked.get("partner") || "", all = asked.has("all"), wanted = [], drawn = 0, year = 0;
 
@@ -79,7 +79,7 @@
     const line = make("li", {}, make("time", { datetime: r[0] }, `${d} ${MONTHS[m - 1]} ${y}`), " ",
       make("span", { class: "name" }, make("a", { href: `${root}awards/?award=${encodeURIComponent(r[1])}`, ...partner || slug ? {} : { "aria-label": `${called}, award ${r[1]}` } }, name), make("small", {}, under)), " ",
       make("span", { class: "tags" }, ...Object.keys(FLAGS).filter(k => r[6].includes(FLAGS[k])).map(tag)), " ", make("b", {}, r[7]));
-    if (fiscal === year) return [line];
+    if (order.value || fiscal === year) return [line];
     year = fiscal;
     return [make("li", { class: "year" }, `Fiscal ${fiscal}`), line];
   };
@@ -90,7 +90,7 @@
     more.textContent = `Show ${Math.min(STEP, wanted.length - drawn)} more`;
     const size = all ? "" : " of $1 million or more", since = `since ${count.dataset.since}`, n = wanted.length;
     count.textContent = !n ? (all ? `No change here ${since}.` : `No change of $1 million or more here ${since}. “Every change” shows smaller ones, if there are any.`)
-      : n === 1 ? `One change${size} ${since}.` : drawn < n ? `The newest ${number_of(drawn)} of ${number_of(n)} changes${size} ${since}.` : `${number_of(n)} changes${size} ${since}.`;
+      : n === 1 ? `One change${size} ${since}.` : drawn < n ? `The ${order.value || "newest"} ${number_of(drawn)} of ${number_of(n)} changes${size} ${since}.` : `${number_of(n)} changes${size} ${since}.`;
   };
   // What the filters choose, in words. The heading, the tab and the totals above the list follow it, so an address always
   // opens the page it was copied from. The filters themselves stay where they are on the screen.
@@ -116,6 +116,8 @@
     const at = { country: index("places", country), account: index("accounts", account), partner: index("partners", partner) };
     wanted = (all ? every : names.rows).filter(r => (!country || r[3].includes(at.country)) && (!account || r[4].includes(at.account)) && (!partner || r[2] === at.partner)
       && (!label || r[6].includes(FLAGS[label])));
+    if (order.value) wanted.sort((a, b) => a[8] - b[8]);       // every row carries its place by size
+    find("#order").textContent = order.value || "newest";
     named();
     one.hidden = !partner;
     find("span", one).textContent = `Awards to ${names.partners[at.partner]?.[1] ?? "a partner not on this list"} only.`;
@@ -127,6 +129,7 @@
     const now = new URLSearchParams();
     for (const k of choices) if (form.elements[k].value) now.set(k, form.elements[k].value);
     if (partner) now.set("partner", partner);
+    if (order.value) now.set("sort", order.value);
     if (all) now.set("all", "1");
     history.replaceState(null, "", now.size ? `?${now}` : location.pathname);
     return show();
@@ -156,8 +159,9 @@
     const chosen = asked.get(k) || "";
     form.elements[k].value = [...form.elements[k].options].some(o => o.value === chosen) ? chosen : "";
   }
+  if (asked.get("sort") === "largest") order.value = "largest";
   size();
   form.hidden = more.hidden = false;
   const ready = () => document.documentElement.classList.add("ready");
-  if (partner || all || choices.some(k => form.elements[k].value)) show().finally(ready); else ready();
+  if (partner || all || order.value || choices.some(k => form.elements[k].value)) show().finally(ready); else ready();
 })();
