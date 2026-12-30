@@ -98,7 +98,7 @@ figcaption i { margin-right: 9px; border-radius: 2px; vertical-align: -1px }
 .k-health { background: var(--later); fill: var(--later) } .k-humanitarian { background: var(--next); fill: var(--next) } .k-economic { background: var(--economic); fill: var(--economic) }
 .k-peace { background: var(--peace); fill: var(--peace) } .k-democracy { background: var(--democracy); fill: var(--democracy) } .k-other { background: var(--past); fill: var(--past) }
 .quiet { background: #f3efe6 } .s1 { background: #e3ecf6 } .s2 { background: #b9d1ea } .s3 { background: #7daad8 } .s4 { background: #3a78bb } .s5 { background: #143f70 }
-section + section { margin-top: 34px }
+section + section, .note + section { margin-top: 34px }
 .scale + .flows, .top + .stats { margin-top: 26px }
 .soft { background: var(--soft) } .economic { background: var(--economic) } .gone { background: #fff; border: 1.5px dashed var(--field) }
 /* three measures, three years: this year in full color */
@@ -232,10 +232,11 @@ thead th { color: var(--muted) }
 .pairs .track span { height: 14px } .pairs .track span + span { height: 7px; margin-top: 2px }
 .ticked .track { height: 20px; padding-top: 3px }
 .ticked .track i { position: absolute; top: 0; width: 3px; height: 20px; margin-left: -1px; border-radius: 1px; background: var(--ink); box-shadow: 0 0 0 1.5px #fff }
+.fa-places .track i { box-shadow: none }       /* its outline hid the end of a bar that just reached the mark */
 .wide-names li { grid-template-columns: 340px minmax(0, 1fr) 82px }
 .pairs.yearly li { grid-template-columns: 340px minmax(0, 1fr) 82px 104px } .yearly .track i { background: var(--economic) } .key .appropriated { background: var(--economic) }
 .own li > p { grid-column: 1 / -1; color: var(--muted); font-size: 14px; line-height: 1.35 }
-.accounts.years li, .accounts.last-year li { grid-template-columns: 170px minmax(0, 1fr) 82px 104px } .accounts small { text-align: right; font-variant-numeric: tabular-nums } .last-year .name time { white-space: normal }
+.accounts.years li { grid-template-columns: 170px minmax(0, 1fr) 82px 104px } .accounts.last-year li { grid-template-columns: 170px minmax(0, 1fr) 82px 136px } .accounts small { text-align: right; font-variant-numeric: tabular-nums } .last-year .name time { white-space: normal }
 .study section > p:not(.then) { max-width: 84ch } .study section > p { margin-top: 8px } .study h3 { margin-top: 20px } .study .key { margin-top: 12px }
 .moves li { display: grid; grid-template-columns: 340px minmax(0, 1fr) 78px 82px; align-items: center; padding: 7px 0 }
 .moves + h3 { margin-top: 18px } .key + h3 { margin-top: 16px }
@@ -449,7 +450,7 @@ footer p + p { margin-top: 4px }
   .deadline li b { flex: none; position: static; width: auto; height: auto; margin-left: auto; clip-path: none; font-variant-numeric: tabular-nums }
   .wide { display: none }
   .accounts li, .bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 14px; padding: 8px 0 }
-  .parts, .track { grid-area: 2 / 1 / 3 / 3 } .accounts.years li, .accounts.last-year li { grid-template-columns: minmax(0, 1fr) auto auto } .years .parts, .last-year .parts { grid-area: 2 / 1 / 3 / 4 }
+  .parts, .track { grid-area: 2 / 1 / 3 / 3 } .accounts.years li, .accounts.last-year li { grid-template-columns: minmax(0, 1fr) auto auto } .accounts.last-year li { column-gap: 10px } .years .parts, .last-year .parts { grid-area: 2 / 1 / 3 / 4 }
   .track span { height: 11px } .parts { height: 12px }
   .lead { margin-top: 12px; font-size: 18px } .lead b { flex-basis: 100%; font-size: 42px }
   .then, .where { font-size: 17px }
