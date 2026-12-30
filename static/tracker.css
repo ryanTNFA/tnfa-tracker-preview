@@ -84,11 +84,13 @@ header { border-bottom: 1px solid var(--rule) }
 
 /* the picture */
 .scale { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: 52px; padding: 36px 0 30px; border-bottom: 1px solid var(--rule) }
-.zoom { overflow: hidden }
 .zoom svg { display: block; width: 100%; height: auto }
+/* It opens on the blue squares alone and pulls back at an even pace. A number moves rather than the drawing, so the browser draws every step afresh:
+   moving the drawing itself enlarges a small picture of it, which is blurred. An older browser jumps from the first view to the last, or shows the last. */
+@property --back { syntax: "<number>"; inherits: false; initial-value: 1 }
 @media (prefers-reduced-motion: no-preference) {
-  .zoom svg { transform-origin: 2% 98.5%; animation: pull-back 1.7s cubic-bezier(.65, .02, .2, 1) both }
-  @keyframes pull-back { 0%, 15% { transform: scale(13) } 100% { transform: none } }
+  .zoom g { transform-origin: var(--from); transform: scale(pow(var(--close), 1 - var(--back))); animation: pull-back 1.9s both }
+  @keyframes pull-back { 0%, 36% { --back: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1) } 100% { --back: 1 } }
 }
 figcaption { margin-top: 12px; color: var(--muted) }
 i { display: inline-block; flex: none; width: 13px; height: 13px; border-radius: 3px }
