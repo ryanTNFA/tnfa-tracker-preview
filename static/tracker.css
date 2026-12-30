@@ -206,7 +206,7 @@ thead th { color: var(--muted) }
 .entries time { color: var(--muted) } .entries a { font-weight: 600 } .entries .name small { display: block }
 .adds { margin-top: 8px }
 .adds li { display: grid; grid-template-columns: 106px minmax(0, 1fr) auto; gap: 0 10px; padding: 5px 0 }
-.dated li { grid-template-columns: 168px minmax(0, 1fr) auto }
+.dated li { grid-template-columns: 112px minmax(0, 1fr) auto }
 .adds time { color: var(--muted) } .adds b { font-variant-numeric: tabular-nums } .adds small { grid-column: 2 / -1 }
 
 /* ribbons from account to partner */
@@ -225,7 +225,7 @@ thead th { color: var(--muted) }
 /* bars with a second amount, dots and ticks */
 .pairs, .moves, .lag { margin-top: 12px }
 .pairs li { display: grid; grid-template-columns: 340px minmax(0, 1fr) 82px 78px; align-items: center; padding: 7px 0 }
-.pairs.plain li { grid-template-columns: 420px minmax(0, 1fr) 82px }
+.pairs.plain li { grid-template-columns: 420px minmax(0, 1fr) 82px; column-gap: 14px }
 .pairs .name small, .rows .name small, .lag .name small { display: block; line-height: 1.35 }
 .pairs b, .pairs > li > small, .moves b, .moves small, .lag b { text-align: right; font-variant-numeric: tabular-nums }
 .pairs > li > small a { color: inherit }
@@ -367,7 +367,7 @@ dt { margin-top: 13px; font-weight: 600 } dd { color: var(--muted) }
 .covers { margin-top: 40px; padding: 18px 0 20px; background: var(--strip); border-top: 1px solid var(--rule); color: var(--muted) }
 #main > .wrap:only-child { min-height: 380px; padding-bottom: 44px }
 footer { padding: 20px 0 32px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 15px }
-footer p + p { margin-top: 4px }
+footer p + p { margin-top: 4px } footer a { overflow-wrap: anywhere }
 
 /* the preview's cover */
 .preview { padding: 9px 24px; background: #f4ede0; font-size: 14px; text-align: center; text-wrap: balance }
@@ -401,7 +401,7 @@ footer p + p { margin-top: 4px }
   .wide-map { display: none } .phone-map { display: block }
   .flow { grid-template-columns: 36% minmax(0, 1fr) 40% } .flow li { font-size: 13px } .flow li b { display: none } .flow .from li { padding-right: 7px } .flow .to li { padding-left: 7px }
   .flow li span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden }
-  .pairs li, .pairs.plain li, .pairs.yearly li, .wide-names li, .moves li { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; padding: 9px 0 } .own li > p { grid-row: 3 }
+  .pairs li, .pairs.plain li, .pairs.yearly li, .wide-names li, .moves li { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; padding: 9px 0 } .pairs.plain li { grid-template-columns: minmax(0, 1fr) auto } .own li > p { grid-row: 3 }
   .pairs .track, .moves .span { grid-row: 2; grid-column: 1 / -1 } .pairs b, .moves b { font-size: 15px }
   .lag li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 9px 0 } .lag .axis { padding: 0 } .lag .axis > span:first-child, .lag li > small { display: none } .lag .axis > small:last-child { display: block; grid-area: 1 / 2 }
   .lag .track { grid-row: 2; grid-column: 1 / -1; height: 40px; margin: 2px 16px 0 } .lag .axis .track { height: 24px }
@@ -421,7 +421,7 @@ footer p + p { margin-top: 4px }
   .labeled tr { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 12px } .labeled.four tr { grid-template-columns: repeat(2, minmax(0, 1fr)) } .labeled.departures tr { grid-template-columns: minmax(0, 1fr) }
   .labeled tr > th { grid-column: 1 / -1 } .labeled tr > td, .labeled tr > td.n:last-child { grid-area: auto; color: var(--ink); font-size: 15px; text-align: left } .labeled td::before { content: attr(data-h); display: block; color: var(--muted); font-size: 13px }
   .labeled.departures td::before { display: inline; content: attr(data-h) ": "; font-size: 15px }
-  .sources li { grid-template-columns: minmax(0, 1fr) } .sources small { grid-column: 1 } .adds li { grid-template-columns: 96px minmax(0, 1fr) auto } .dated li { grid-template-columns: 148px minmax(0, 1fr) auto }
+  .sources li { grid-template-columns: minmax(0, 1fr) } .sources small { grid-column: 1 } .adds li { grid-template-columns: 96px minmax(0, 1fr) auto } .dated li { grid-template-columns: 102px minmax(0, 1fr) auto }
   .wrap, .bar { padding-left: 20px; padding-right: 20px }
   h1 { font-size: 30px }
   .bar { flex-wrap: wrap; gap: 0; min-height: 60px }
@@ -462,5 +462,6 @@ footer p + p { margin-top: 4px }
   .awards .tags { display: contents } .awards .tag { order: 4 }
   .amounts { grid-template-columns: minmax(0, 1fr); gap: 18px } .amounts b { font-size: 34px }
 }
+@media (max-width: 340px) { .dated li { grid-template-columns: minmax(0, 1fr) auto } .dated time { grid-column: 1 / -1 } }
 @media (scripting: none) { .tabs, .chips, .switch { display: none } .lens[hidden] { display: block !important } .lens h3.vh { position: static; width: auto; height: auto; margin: 22px 0 0; clip-path: none } [role=tabpanel][hidden] { display: block !important } .filtered main { visibility: visible } .no-script { display: block; margin-top: 18px } .icon, #search { display: none } #screens { display: flex } }
 @media (forced-colors: active) { i, .track span, .segments span, .parts span, .split span, .plot span, .ribbons, .map, .lanes { forced-color-adjust: none } }

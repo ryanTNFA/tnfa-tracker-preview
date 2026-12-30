@@ -15,7 +15,7 @@
   const together = links => links.flatMap((link, i) => [i ? (i === links.length - 1 ? " and " : ", ") : "", link]);
   const opened = award => {
     const page = find("#opened").content.cloneNode(true), { record, reported, older, agree } = award;
-    const has = { record, reported: reported && !older && !agree, older: reported && older, norecord: !record, two: record && reported && !older && !agree,
+    const has = { record, reported: reported && !older && !agree, older: reported && older, norecord: !record, two: record && reported && !older && !agree, government: award.with_government, unnamed: award.unnamed, usaid: award.signed_by_usaid, ended: award.ended, dates: award.dates, numbers: award.numbers, elsewhere: award.elsewhere,
                   agree, differs: award.differs, account: award.account, others: award.others, below: award.below, silent: award.silent, moved: award.recorded, unsure: award.unsure, renumbered: award.renumbered, stops: award.stops, entries: award.entries.length, changes: award.changes.length, cancels: award.cancels };
     for (const e of page.querySelectorAll("[data-if]")) if (!has[e.dataset.if]) e.remove();
     for (const e of page.querySelectorAll("[data-text]")) e.textContent = value(award, e.dataset.text);
@@ -26,21 +26,22 @@
     find(".tags", page).append(...award.tags.map(tag));
     const places = award.places.map(([name, url]) => url ? make("a", { href: root + url }, name) : name);
     find("[data-places]", page).append(...(places.length > 12 ? [`${places.length} countries`] : places.length ? together(places) : ["No country named"]));
-    if (award.renumbered) {
-      const { before, ids, after } = award.renumbered;
-      find("[data-renumbered]", page).append(before, ...together(ids.map(id => make("a", { href: `${root}awards/?award=${encodeURIComponent(id)}` }, id))), after);
+    for (const k of ["renumbered", "elsewhere"]) if (award[k]) {        // a sentence with another award's number in it, as a link
+      const { before, ids, after } = award[k];
+      find(`[data-${k}]`, page).append(before, ...together(ids.map(id => make("a", { href: `${root}awards/?award=${encodeURIComponent(id)}` }, id))), after);
     }
     find("[data-entries]", page)?.append(...award.entries.map(([key, title, day]) => make("li", {}, make("time", {}, day), make("a", { href: `${root}announcements/#${key}` }, title))));
     find("[data-changes]", page)?.append(...award.changes.map(([day, amount, what]) => make("li", {}, make("time", {}, day), make("span", {}, what), make("b", {}, amount))));
     find("[data-link]", page).href = award.usaspending;
+    if (award.ended) find("[data-ended]", page).href = award.ended.url;
     const partner = find("[data-partner]", page);
-    if (award.partner_url) { partner.href = root + award.partner_url; partner.textContent = `More about ${award.partner}`; } else partner.remove();
+    if (award.partner_url) { partner.href = root + award.partner_url; partner.textContent = "More about this partner"; } else partner.remove();
     const copied = find("[role=status]", page);
     find("[data-copy]", page).addEventListener("click", () => navigator.clipboard.writeText(location.href)
       .then(() => { copied.textContent = "Copied"; }, () => { copied.textContent = "Copy the address at the top of your browser"; }));
     const text = find(".official p", page), more = find(".official .term", page), stops = find(".official .note", page);
     const whole = () => { text.classList.remove("short"); more.hidden = true; if (stops) stops.hidden = false; };
-    if (!award.description) text.textContent = award.private ? "Not shown here: the description of a small award like this one can name a private person." : "The record gives no description.";
+    if (!award.description) text.textContent = award.mask ? `The record says only “${award.mask}”.` : award.private ? "Not shown here: the description of a small award like this one can name a private person." : "The record gives no description.";
     text.classList.add("short");
     more.addEventListener("click", whole);
     document.fonts.ready.then(() => { if (text.scrollHeight > text.clientHeight + 1) more.hidden = false; else whole(); });     // by then it is on the page
@@ -54,7 +55,7 @@
     place.hidden = false;
     load(`award/${part(number)}`).then(awards => {
       const found = awards[number];
-      if (!found) return message("This award isn’t here", `Either no money moved on ${number} since ${find("#count").dataset.since}, or it is outside this tracker.`);
+      if (!found) return message("This award isn’t here", `Either its total hasn’t changed since ${find("#count").dataset.since}, or we count ${number} under another number, or it is outside this tracker.`);
       place.replaceChildren(...found.map(opened));
       document.title = `${found[0].partner}${found[0].record ? `, ${found[0].record.text}` : ""} | Foreign assistance tracker`;
     }).catch(() => message("The award didn’t load", "Try again in a minute."));
