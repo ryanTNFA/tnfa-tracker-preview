@@ -8,15 +8,19 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23cdd4df' d='M1 1h6v6H1zM9 1h6v6H9zM9 9h6v6H9z'/%3E%3Cpath fill='%231f5c9e' d='M1 9h6v6H1z'/%3E%3C/svg%3E">
+<link rel="icon" type="image/x-icon" href="../static/favicon/favicon.ico?v=304ad5f64a">
+<link rel="icon" type="image/png" sizes="32x32" href="../static/favicon/favicon-32x32.png?v=304ad5f64a">
+<link rel="icon" type="image/png" sizes="16x16" href="../static/favicon/favicon-16x16.png?v=304ad5f64a">
+<link rel="apple-touch-icon" sizes="180x180" href="../static/favicon/apple-touch-icon.png?v=304ad5f64a">
 <link rel="preload" href="../static/fonts/newsreader-normal-400600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../static/fonts/inter-normal-300700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../static/tracker.css?v=07ce27176f">
+<link rel="preload" href="../static/fonts/libertinus-serif-display-capitals.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../static/tracker.css?v=304ad5f64a">
 <script>try{if(localStorage.getItem("tracker-preview")==="fb014b0b922bd3988b5e42fc017f4ded3590486ba60c627eb68d2005a56c6ddb")document.documentElement.classList.remove("covered")}catch(e){}</script>
-<script src="../static/cover.js?v=07ce27176f" defer></script>
-<script src="../static/tracker.js?v=07ce27176f" defer></script>
+<script src="../static/cover.js?v=304ad5f64a" defer></script>
+<script src="../static/tracker.js?v=304ad5f64a" defer></script>
 </head>
-<body data-root="../" data-stamp="07ce27176f">
+<body data-root="../" data-stamp="304ad5f64a">
 <div id="cover">
 <form data-hash="fb014b0b922bd3988b5e42fc017f4ded3590486ba60c627eb68d2005a56c6ddb">
 <h1>Foreign assistance tracker</h1>
@@ -27,11 +31,12 @@
 <noscript><p>Turn on JavaScript to open this preview.</p></noscript>
 </form>
 </div>
-<p class="preview">Preview, 30 December 2026. <span class="wide">Every screen is here to try.</span> No person has checked the matches between announcements and awards yet.</p>
+<p class="preview">Preview, 30 December 2026. <span class="wide">Every screen is here to try.</span></p>
 <a class="skip" href="#main">Skip to the page</a>
 <header>
 <div class="bar">
-<a class="brand" href="../">Tracker</a>
+<a class="tnfa" href="https://thenewforeignassistance.org/" title="Back to The New Foreign Assistance"><img src="../static/tnfa-logo.svg?v=304ad5f64a" alt="The New Foreign Assistance home" width="118" height="60"></a>
+<a class="brand" href="../"><img src="../static/squares.svg?v=304ad5f64a" alt="" width="28" height="28">Tracker</a>
 <button type="button" class="icon find" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.8 12.8 4.4 4.4"/></svg><span class="vh">Search</span></button>
 <button type="button" class="icon menu" aria-expanded="false" aria-controls="screens"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg><span class="vh">Menu</span></button>
 <nav id="screens" aria-label="Screens">
@@ -42,7 +47,7 @@
 </nav>
 <form id="search" role="search" autocomplete="off">
 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.8 12.8 4.4 4.4"/></svg>
-<input type="text" role="combobox" aria-label="Search for a country, an account, a partner or an announcement" placeholder="Country, partner, account…" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+<input type="text" role="combobox" aria-label="Search for a country, an account, a partner or an announcement" placeholder="Country, partner…" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocapitalize="off" spellcheck="false" enterkeyhint="go">
 <button type="button" class="close">Close</button>
 <div id="found" role="listbox" aria-label="Matches" hidden></div>
 <p class="vh" id="found-count" role="status"></p>
@@ -72,7 +77,7 @@
 <li><b>Account reports</b> <span>How much each account put into each award.</span> <small>To <time datetime="2026-09-30">30 September 2026</time></small></li>
 <li><b>Award records</b> <span>Every change to every award, with its date.</span> <small>Contracts to <time datetime="2026-12-23">23 December 2026</time>, grants complete to <time datetime="2026-11-26">26 November 2026</time></small></li>
 </ul>
-<p>Purposes, the countries inside shared awards and what was disbursed by country come from <a href="https://foreignassistance.gov/">ForeignAssistance.gov</a>. This preview is updated by hand; its data was put together on <time datetime="2026-12-30">30 December 2026</time>. Amounts are added up first and rounded after, so a sum can look 0.1 off.</p>
+<p>What was disbursed by country comes from <a href="https://foreignassistance.gov/">ForeignAssistance.gov</a>. So do an award’s purpose and countries, once it has the award. <a href="#ai">Until then, an AI’s choice can stand in</a>. This preview is updated by hand; its data was put together on <time datetime="2026-12-30">30 December 2026</time>. Amounts are added up first and rounded after, so a sum can look 0.1 off.</p>
 </section>
 <section id="what-counts">
 <h2>What counts as foreign assistance here</h2>
@@ -102,7 +107,7 @@
 <li><span class="name">Other differences <small>This tracker’s amount is <data value="1049304630.09" data-k="fa:rest:more">$1.0B</data> larger in some accounts and <data value="1488509547.21" data-k="fa:rest:less">$1.5B</data> smaller in others.</small></span><span class="track"><span class="soft" style="left:56.193%;width:0.909%"></span></span><b><data value="-439204917.12" data-k="fa:step:rest">−$439.2M</data></b></li>
 <li><span class="name">This tracker</span><span class="track"><span class="ink" style="left:0.0%;width:56.193%"></span></span><b><data value="27148338514.03" data-k="fa:step:ours">$27.1B</data></b></li>
 </ul>
-<p>Both report on <data value="2970" data-k="fa:awards">2,970</data> awards from these accounts for fiscal 2025, and <data value="2893" data-k="fa:awards:same">2,893</data> of them have the same amount to the dollar. The gaps in the other <data value="77" data-k="fa:awards:differ">77</data>, in both directions, add up to <data value="933372705.38" data-k="fa:awards:apart">$933.4M</data>, more than half of it in Food for Peace. Awards on both lists hold <data value="0.7613083368788465" data-k="fa:awards:share">76%</data> of the money ForeignAssistance.gov shows for these accounts.</p>
+<p>Both report on <data value="2980" data-k="fa:awards">2,980</data> awards from these accounts for fiscal 2025, and <data value="2902" data-k="fa:awards:same">2,902</data> of them have the same amount to the dollar. The gaps in the other <data value="78" data-k="fa:awards:differ">78</data>, in both directions, add up to <data value="936017186.38" data-k="fa:awards:apart">$936.0M</data>, more than half of it in Food for Peace. Awards on both lists hold <data value="0.7625865918655086" data-k="fa:awards:share">76%</data> of the money ForeignAssistance.gov shows for these accounts.</p>
 <details class="numbers">
 <summary>Compare them account by account</summary>
 <p class="note">Fiscal 2025. Obligations here are after what came back from earlier years, as in ForeignAssistance.gov’s data.</p>
@@ -157,11 +162,13 @@
 <thead role="rowgroup"><tr role="row"><th role="columnheader"><span class="vh">Subject</span></th><th role="columnheader">ForeignAssistance.gov</th><th role="columnheader">This tracker</th><th role="columnheader">Why</th></tr></thead>
 <tbody role="rowgroup"><tr role="row"><th role="rowheader">Which accounts count</th><td role="cell" data-h="There">Foreign assistance from more than 20 agencies, military assistance included.</td><td role="cell" data-h="Here"><data value="20" data-k="accounts">20</data> accounts, and none of the accounts for military or police assistance.</td><td role="cell" data-h="Why">The tracker follows health, humanitarian and development assistance: what USAID used to run and the State Department runs now, and a few agencies that do similar work.</td></tr>
 <tr role="row"><th role="rowheader">Dues to international organizations</th><td role="cell" data-h="There">Its definition covers contributions to international organizations, but its data doesn’t hold the account that pays yearly dues.</td><td role="cell" data-h="Here">Included.</td><td role="cell" data-h="Why">We follow its definition, and say how much the dues come to.</td></tr>
-<tr role="row"><th role="rowheader">Bringing refugees to the United States</th><td role="cell" data-h="There">Its data for fiscal 2025 names none of the awards that the State Department obligated money to for this in that year, though it names some for fiscal 2020. Its report to Congress doesn’t cover what is spent on refugees inside the United States.</td><td role="cell" data-h="Here">Included, as part of what the State Department’s refugee account obligates.</td><td role="cell" data-h="Why">The State Department pays for it from an account this tracker covers, and we show each account whole.</td></tr>
+<tr role="row"><th role="rowheader">Bringing refugees to the United States</th><td role="cell" data-h="There">Its data for fiscal 2025 names none of the awards that the State Department obligated money to for this in that year, though it names a few for earlier years. Its report to Congress doesn’t cover what is spent on refugees inside the United States.</td><td role="cell" data-h="Here">Included, as part of what the State Department’s refugee account obligates.</td><td role="cell" data-h="Why">The State Department pays for it from an account this tracker covers, and we show each account whole.</td></tr>
 <tr role="row"><th role="rowheader">What came back from earlier years</th><td role="cell" data-h="There">Taken off what was obligated, so each year has one net amount.</td><td role="cell" data-h="Here">Shown apart, as money that came back.</td><td role="cell" data-h="Why">One net amount would hide both how much was awarded in a year and how much was canceled.</td></tr>
 <tr role="row"><th role="rowheader">The Development Finance Corporation</th><td role="cell" data-h="There">Only its technical assistance.</td><td role="cell" data-h="Here">Everything two of its accounts obligate: mostly increases in what earlier loans are expected to cost, then investments, technical assistance and new loans. The size of a loan or an insurance policy is never counted.</td><td role="cell" data-h="Why">Loans and investments are most of its work.</td></tr>
 <tr role="row"><th role="rowheader">Who receives the Millennium Challenge Corporation’s money</th><td role="cell" data-h="There">The corporation itself: its data names it as the partner on every agreement.</td><td role="cell" data-h="Here">The country’s government, for its programs there. The organization or company, for everything else.</td><td role="cell" data-h="Why">Each of those agreements grants the money to the government, and nearly every other record names who received it.</td></tr>
-<tr role="row"><th role="rowheader">An award’s country and purpose</th><td role="cell" data-h="There">Filed by the agencies, some months after the award.</td><td role="cell" data-h="Here">ForeignAssistance.gov’s, once it has the award, except one award whose own record and description name Cuba. Until then, an award counts at the place in its own record or where an AI read the work to be, and an AI picks a purpose for most of the larger ones. The pages say so.</td><td role="cell" data-h="Why">Its releases run months behind the award records.</td></tr>
+<tr role="row"><th role="rowheader">What the Millennium Challenge Corporation’s money is for</th><td role="cell" data-h="There">Sorted by purpose.</td><td role="cell" data-h="Here">Not sorted.</td><td role="cell" data-h="Why">It lists that money by budget code, not award number, and these pages match purposes by award number.</td></tr>
+<tr role="row"><th role="rowheader">Cash to governments</th><td role="cell" data-h="There">Its label for this, “Budget support”, leaves out most of the cash and takes in some projects.</td><td role="cell" data-h="Here">Shown apart, for Jordan and Ukraine. Each payment is picked out by its award number.</td><td role="cell" data-h="Why">Payments this large hide how the rest of a country’s money changes.</td></tr>
+<tr role="row"><th role="rowheader">An award’s country and purpose</th><td role="cell" data-h="There">Filed by the agencies, some months after the award.</td><td role="cell" data-h="Here">ForeignAssistance.gov’s, once it has the award, except one award whose own record and description name Cuba. Until then, an award counts at the place in its own record or where an AI read the work to be, and an AI picks a purpose for most of the larger ones. What ForeignAssistance.gov leaves out keeps the AI’s choice.</td><td role="cell" data-h="Why">Its releases run months behind the award records.</td></tr>
 <tr role="row"><th role="rowheader">The year money counts in</th><td role="cell" data-h="There">The year it goes to an award.</td><td role="cell" data-h="Here">In an account’s total, the year the account first obligates it, which can be a year or more earlier.</td><td role="cell" data-h="Why">Each account’s total comes from its own balance.</td></tr>
 <tr role="row"><th role="rowheader">A country’s total</th><td role="cell" data-h="There">Everything filed for the country, after what came back.</td><td role="cell" data-h="Here">New obligations to awards. In fiscal 2026, <data value="0.5863640762137815" data-k="traced">59%</data> of all obligations could be tied to an award.</td><td role="cell" data-h="Why">USAspending.gov gives a country only for awards.</td></tr>
 <tr role="row"><th role="rowheader">Money for no single country</th><td role="cell" data-h="There">Filed under “World” or a region, such as “Sub-Saharan Africa Region”.</td><td role="cell" data-h="Here">On one page, Worldwide or regional, which lists disbursements by ForeignAssistance.gov’s regions.</td><td role="cell" data-h="Why">Until it files an award, the award’s record doesn’t name a region.</td></tr>
@@ -177,17 +184,17 @@
 <section id="matching">
 <h2>How announcements are listed and matched</h2>
 <p>The New Foreign Assistance keeps a list of announcements by hand, mostly from State Department releases. Each entry keeps the announced amount in its own words, and those amounts are never added up, because some cover several years and some repeat each other.</p>
-<p>For entries that name a recipient, rules compare the recipient, amount, country and date with the award records. An AI then reviews every possible match and says whether it holds. An entry is “awarded” when its awards hold at least 80% of the announced amount, and “partly awarded” below that. No person has checked the matches yet.</p>
+<p>For entries that name a recipient, rules compare the recipient, amount, country and date with the award records. An AI then reviews every possible match and says whether it holds. An entry is “awarded” when its awards hold at least 80% of the announced amount, and “partly awarded” below that.</p>
 <p>A country’s page lists the entries that name it in their title or in the list’s country field, and a few we added because their text is about it. A passing mention can be missing there.</p>
 </section>
 <section id="ai">
 <h2>What an AI did</h2>
-<p>Four things to the data. Pages say so where they show it, and no person has checked its choices yet.</p>
+<p>Four things to the data. The pages on each country, account, partner and purpose say so. The first two are temporary: ForeignAssistance.gov runs months behind, and once it sorts and places an award, its choices replace the AI’s. ForeignAssistance.gov leaves out the State Department’s account for dues to international organizations, most awards that bring refugees to the United States, the Development Finance Corporation’s loans and investments, the numbers of some older awards and the award numbers of the Millennium Challenge Corporation and the Defense Department, so the AI’s choices stay for those awards.</p>
 <ul class="plain-list">
-<li><b>Purpose.</b> It read the official descriptions of the larger awards that ForeignAssistance.gov hasn’t sorted yet, and picked a purpose for most of them.</li>
-<li><b>Place.</b> A record names one place for each award, often the partner’s office. Of the awards that ForeignAssistance.gov hasn’t split yet, it read the official description of each one that gained or lost $100,000 or more since 1 October 2025. It left <data value="725" data-k="ai:kept">725</data> of the <data value="991" data-k="ai:read">991</data> where their records put them, because the description pointed nowhere else. Of the rest, it moved <data value="157" data-k="ai:awards">157</data> that gained money in fiscal 2026, worth <data value="10472204189.49" data-k="ai:amount">$10.5B</data>, to <a href="../country/worldwide-or-regional/">Worldwide or regional</a>, because they cover several countries or name none. It moved <data value="18" data-k="ai:one:awards">18</data> more, worth <data value="66317835.77" data-k="ai:one:amount">$66.3M</data>, to the one other country their descriptions point to. It left <data value="1" data-k="unsure:awards">one</data>, worth <data value="201000000.0" data-k="unsure">$201.0M</data>, where its record puts it until a person decides. <data value="1" data-k="ai:own:cuba">One</data> award for <a href="../country/cuba/">Cuba</a> counts there, though ForeignAssistance.gov files it under a region. The AI last read new awards on <time datetime="2026-12-29">29 December 2026</time>. Until it reads again, a newer award counts at the place in its record.</li>
-<li><b>Matches.</b> It reviewed every possible match between an announcement and an award. It also listed awards the rules had missed, which entries show as possible matches.</li>
-<li><b>Short descriptions.</b> It wrote the ones on <a href="../announcements/not-on-the-list/">Not on the list</a>, from the official descriptions.</li>
+<li><b>Purpose.</b> The AI read the official descriptions of the larger awards that ForeignAssistance.gov hasn’t sorted, and picked a purpose for most of them.</li>
+<li><b>Place.</b> A record names one place for each award, often the partner’s office. Of the awards that ForeignAssistance.gov hasn’t placed, the AI read the official description of each one that gained or lost $100,000 or more since 1 October 2025. It left <data value="725" data-k="ai:kept">725</data> of the <data value="991" data-k="ai:read">991</data> where their records put them, because the description pointed nowhere else. Of the rest, it moved <data value="152" data-k="ai:awards">152</data> that gained money in fiscal 2026, worth <data value="10469361004.27" data-k="ai:amount">$10.5B</data>, to <a href="../country/worldwide-or-regional/">Worldwide or regional</a>, because they cover several countries or name none. It moved <data value="18" data-k="ai:one:awards">18</data> more, worth <data value="66317835.77" data-k="ai:one:amount">$66.3M</data>, to the one other country their descriptions point to. It wasn’t sure about <data value="1" data-k="unsure:awards">one</data>, worth <data value="201000000.0" data-k="unsure">$201.0M</data>, which counts where its record puts it until ForeignAssistance.gov places it. <data value="1" data-k="ai:own:cuba">One</data> award for <a href="../country/cuba/">Cuba</a> counts there, though ForeignAssistance.gov files it under a region. The AI last read new awards on <time datetime="2026-12-29">29 December 2026</time>. Until it reads again, a newer award counts at the place in its record.</li>
+<li><b>Matches.</b> The AI reviewed every possible match between an announcement and an award. It also listed awards the rules had missed, which entries show as possible matches.</li>
+<li><b>Short descriptions.</b> The AI wrote the ones on <a href="../announcements/not-on-the-list/">Not on the list</a>, from the official descriptions.</li>
 </ul>
 <p>No AI wrote, changed or estimated an amount.</p>
 </section>
@@ -230,11 +237,11 @@
 </ul>
 </details>
 <h3>Why is the year before shown in some places only?</h3>
-<p>By month and by partner, the two years compare well. By country they don’t yet: the government has split most of fiscal 2025’s awards by country and few of fiscal 2026’s, so nearly every country would look as if it had lost money.</p>
+<p>By month and by partner, the two years compare well. By country they don’t yet: ForeignAssistance.gov has split most of fiscal 2025’s awards by country and few of fiscal 2026’s, so nearly every country would look as if it had lost money.</p>
 <h3>Why does an award show two amounts?</h3>
 <p>Agencies report award amounts in two places: the award’s own record, and the reports of the accounts that pay for it. The two can differ in timing, and sometimes in what they count. We show both, with their dates.</p>
 <h3>Do the government’s two records agree?</h3>
-<p>Mostly. Yearly totals for awards come from account reports. For <data value="0.06953794974504636" data-k="unconfirmed">7%</data> of fiscal 2026’s new obligations, the award’s own record shows nothing added that year. Most of it is in older USAID awards, and the records don’t say why. The account reports also count <data value="2" data-k="renumbered">two</data> awards, worth <data value="56666660.0" data-k="renumbered:amount">$56.7M</data>, that only moved to a new number: they show what the new number gained, and not what the old one lost.</p>
+<p>Mostly. Yearly totals for awards come from account reports. For <data value="0.0695379497450464" data-k="unconfirmed">7%</data> of fiscal 2026’s new obligations, the award’s own record shows nothing added that year. Most of it is in older USAID awards, and the records don’t say why. The account reports also count <data value="2" data-k="renumbered">two</data> awards, worth <data value="56666660.0" data-k="renumbered:amount">$56.7M</data>, that only moved to a new number: they show what the new number gained, and not what the old one lost.</p>
 <h3 id="pii">Why do some records say “Redacted due to PII”?</h3>
 <p>PII is personally identifiable information. On USAspending.gov, <a href="https://www.usaspending.gov/?glossary=redacted-due-to-pii">that label means</a> that an award went to a private person, whose name is hidden. Most of the Millennium Challenge Corporation’s agreements with governments carry it too, although <a href="https://assets.mcc.gov/content/uploads/compact-nepal.pdf">they grant the money to the government</a>, not to a private person. The agency files them the way awards to private people are filed, and we found no explanation of why. We recognize most of its agreements by their award numbers, and a few by their dates and amounts. We give the government’s name for <data value="39" data-k="governments">39</data> of them. <data value="3" data-k="governments:unnamed">Three</data> other awards from the agency can’t be recognized that way, and stay unnamed. The account reports list <data value="37" data-k="governments:several">37</data> of these agreements under more than one number, and move money between the numbers. We count each agreement as one award.</p>
 <h3>Why is the government’s total <data value="11205842292773.4" data-k="federal_total">$11.2 trillion</data>?</h3>
@@ -252,9 +259,9 @@
 <dt>Appropriated</dt><dd>What a law allowed agencies to obligate for the fiscal year. It doesn’t all have to be obligated or paid in that year. Money Congress rescinded that year is already taken off, and money moved from one account to another counts where it ended up.</dd>
 <dt>Available</dt><dd>Everything agencies could obligate during the year: new appropriations, money carried over from earlier years that hadn’t expired, and other money, such as fees, repayments and payments between accounts.</dd>
 <dt>Awarded</dt><dd>We found the award, or awards, and they hold at least 80% of the announced amount.</dd>
-<dt>Being checked</dt><dd>An AI found an award that may belong to this entry and wasn’t sure. A person has to decide.</dd>
 <dt>Cancels out</dt><dd>The same amount was added to this award and removed within 60 days, often to change which account pays. The award ends up where it was, so we count neither side.</dd>
 <dt>Carried over</dt><dd>Money from earlier years that was still on an account’s books when the year began, and money that came back from earlier years’ obligations since.</dd>
+<dt>Cash to a government</dt><dd>Money for a government’s own budget, not for a project. Officials call it budget support. Projects that a government runs aren’t counted as this, and neither are debts paid on its behalf.</dd>
 <dt>Compact</dt><dd>The Millennium Challenge Corporation’s name for a large five-year grant to a country that meets its standards. Smaller grants prepare a compact and get it started. A threshold program is a smaller grant to a country that comes close to meeting the standards.</dd>
 <dt>Continuing</dt><dd>A change to an award that already existed.</dd>
 <dt>Cover ended</dt><dd>Insurance that ended or shrank. No money was de-obligated.</dd>
@@ -263,7 +270,7 @@
 <dt>Doesn’t expire</dt><dd>Congress made this money available until it is used. Officials call it no-year money.</dd>
 <dt>Expired</dt><dd>The deadline for obligating this money has passed. It can’t pay for new awards. For five more years it can adjust old ones, and then what remains is canceled.</dd>
 <dt>Fiscal 2026</dt><dd>The government’s year, from 1 October 2025 to 30 September 2026.</dd>
-<dt>How awards are matched</dt><dd>Rules compare each announcement’s recipient, amount, country and date with the award records. An AI then reviews every possible match. No person has checked the matches yet.</dd>
+<dt>How awards are matched</dt><dd>Rules compare each announcement’s recipient, amount, country and date with the award records. An AI then reviews every possible match.</dd>
 <dt>Insurance</dt><dd>Cover the Development Finance Corporation provides against losses abroad. The amount is the size of the cover, not money spent.</dd>
 <dt>Moved from USAID</dt><dd>The State Department took over an award USAID had signed and gave it a new number. The old number goes down by the same amount. We count neither side: nothing new was obligated, and nothing was de-obligated.</dd>
 <dt>Multi-sector</dt><dd>ForeignAssistance.gov’s name for assistance that isn’t for one purpose alone. In the accounts here, most of it is dues and other contributions to international organizations.</dd>
@@ -271,20 +278,21 @@
 <dt>New number</dt><dd>The agency closed one award and signed another for the same work and the same amount. We count neither side.</dd>
 <dt>Newly obligated</dt><dd>The total for awards that gained money during the year, from account reports. An award’s own record can show a different amount or date.</dd>
 <dt>No award found yet</dt><dd>No award in the records matches this entry. Some take weeks to appear.</dd>
+<dt>Not sorted</dt><dd>ForeignAssistance.gov hasn’t sorted this money by purpose, and an AI has sorted only larger awards. Some of it may stay this way: ForeignAssistance.gov leaves out a few kinds of award, and lists the Millennium Challenge Corporation’s money by budget code, not award number.</dd>
 <dt>Obligated</dt><dd>Committed in a binding agreement, such as a grant or a contract, that will lead to payments now or later. What came back from earlier years’ agreements isn’t taken off. It is shown apart, as money that came back.</dd>
 <dt>Obligated to date</dt><dd>Committed in a binding agreement, such as a grant or a contract, that will lead to payments now or later. The total is everything added to this award so far, minus everything taken off it, according to its own record.</dd>
 <dt>Other money</dt><dd>Fees, repayments, and payments from another account or another part of this one.</dd>
 <dt>Other news</dt><dd>A vote, a ruling, a report, a plan or a partnership. The list files it as a milestone, so we don’t look for an award.</dd>
 <dt>Partly awarded</dt><dd>We found awards for this entry, and they hold less than 80% of the announced amount so far.</dd>
 <dt>Partner</dt><dd>The organization that receives an award from the agency to carry out the work. ForeignAssistance.gov calls it the implementing partner. What it passes on to others isn’t shown.</dd>
-<dt>Placed by AI</dt><dd>A record names one place for each award, often the partner’s office. An AI read the descriptions of awards of $100,000 or more that the government hasn’t split yet. It counts work in several countries, or in none it names, as “worldwide or regional”, and work in one other country there. No person has checked its choices yet.</dd>
+<dt>Placed by AI</dt><dd>Each record names one place, often the partner’s office. So an AI reads the larger awards’ descriptions. One that covers several countries or names none counts as “worldwide or regional”, and one that points to another country counts there. Once ForeignAssistance.gov places the award, its choice replaces the AI’s. Awards that ForeignAssistance.gov leaves out keep the AI’s choice.</dd>
 <dt>Pocket rescission</dt><dd>A request to Congress to cancel money, sent so close to the money’s deadline that it expires before Congress has to act. The Government Accountability Office says the law doesn’t allow this. The White House says it does.</dd>
-<dt>Possible match</dt><dd>An award that may belong to this entry. The match isn’t confirmed, so the entry’s label doesn’t count it.</dd>
+<dt>Possible match</dt><dd>An award that may belong to this entry. An AI found it in the records, or reviewed it and wasn’t sure. It isn’t counted as an award found.</dd>
 <dt>Program or agreement</dt><dd>The entry’s title names a program, an agreement or a response, not a recipient, so there is no single award to look for. Where an AI found awards that may belong to it, the entry shows them.</dd>
 <dt>Recipients not named</dt><dd>For some awards the public record gives a stand-in instead of a name, such as “miscellaneous foreign awardees”, “domestic awardees (undisclosed)” or “individual recipient”. For others it names a private person, and we leave the name out. PII means personally identifiable information. We show the money and don’t guess.</dd>
 <dt>Rescinded</dt><dd>Canceled by Congress in a law. Rescinded money is gone, so it isn’t part of what is available or unobligated.</dd>
 <dt>Shared with other accounts</dt><dd>Other accounts also pay for this award. The amount is for the whole award, not for this account’s part of it.</dd>
-<dt>Sorted by AI</dt><dd>ForeignAssistance.gov sorts awards by purpose, but it runs months behind. Until it catches up, AI picks a purpose from the award’s official description. No person has checked those choices yet.</dd>
+<dt>Sorted by AI</dt><dd>ForeignAssistance.gov sorts awards by purpose, but it runs months behind. In the meantime, an AI picks a purpose from the award’s official description. Once ForeignAssistance.gov sorts the award, its choice replaces the AI’s. Awards that ForeignAssistance.gov leaves out keep the AI’s choice.</dd>
 <dt>The year it expires</dt><dd>The last day for obligating this money in new awards is 30 September of that year.</dd>
 <dt>Traced to an award</dt><dd>Money we can follow from an account to a named award in federal records.</dd>
 <dt>U.S. share per year</dt><dd>What the agreement says the United States means to provide, divided by its years. A plan, not an award.</dd>

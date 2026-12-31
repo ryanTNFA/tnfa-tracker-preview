@@ -2,6 +2,7 @@
    same on every chart. Below 760 pixels every row becomes two lines, and search fills the screen. */
 @font-face { font-family: Newsreader; src: url(fonts/newsreader-normal-400600.woff2) format("woff2"); font-weight: 400 600; font-display: swap }
 @font-face { font-family: Inter; src: url(fonts/inter-normal-300700.woff2) format("woff2"); font-weight: 300 700; font-display: swap }
+@font-face { font-family: "Libertinus Serif Display"; src: url(fonts/libertinus-serif-display-capitals.woff2) format("woff2"); font-weight: 400; font-display: swap }
 :root {
   --ink: #1c2e4a; --muted: #4a5d7e; --link: #1f5c9e; --line: #b9c1cf; --rule: #efe8dc; --strip: #faf7f0;
   --past: #b4bac5; --next: #b05c20; --later: #1f5c9e; --none: #5e99d3;
@@ -29,17 +30,24 @@ data, time { white-space: nowrap }
 
 /* the bar */
 header { border-bottom: 1px solid var(--rule) }
-.bar { display: flex; align-items: center; gap: 26px; min-height: 68px }
+/* After the Growth Compass's bar: the TNFA logo leads to TNFA's site; then a line; then the squares and the tracker's name
+   lead home. The logo stays the largest thing in it, and the screens' names are in the brand's tracked capitals. */
+.bar { display: flex; align-items: center; min-height: 80px }
+.tnfa { flex: none; position: relative; margin-right: 33px }
+.tnfa::after { content: ""; position: absolute; inset: 0 -17px 0 auto; border-right: 1px solid var(--rule) }
+.tnfa img { display: block; width: auto; height: 60px }
 .views { background: var(--strip); border-bottom: 1px solid var(--rule) }
 .views > div { display: flex; gap: 2px 26px; max-width: 1088px; margin: 0 auto; padding: 0 24px; font-size: 15px }
 .views a { padding: 9px 0; color: var(--muted); text-decoration: none; white-space: nowrap }
 .views a:hover { color: var(--ink); text-decoration: underline }
 .views [aria-current] { color: var(--ink); font-weight: 600 }
-.brand { font: 600 22px/1 Newsreader, Georgia, serif; color: var(--ink); text-decoration: none }
-#screens { display: flex; gap: 24px; align-self: stretch }
-#screens > * { display: flex; align-items: center; margin-bottom: -1px; border-bottom: 3px solid transparent; padding-top: 3px; color: var(--muted); text-decoration: none; white-space: nowrap }
-#screens > a:hover { color: var(--ink); border-color: var(--line) }
-#screens > .on, #screens > .on:hover { color: var(--ink); font-weight: 600; border-color: var(--next) }
+.brand { display: flex; align-items: center; gap: 8px; margin-right: 26px; font: 500 24px/1.1 Newsreader, Georgia, serif; color: var(--ink); text-decoration: none }
+.brand img { width: 28px; height: 28px }
+.tnfa:hover, .brand:hover { opacity: .8 }
+#screens { display: flex; gap: 22px; align-self: stretch; margin-right: 22px; font: 400 14px/1.2 "Libertinus Serif Display", Newsreader, Georgia, serif; letter-spacing: .2em; text-transform: uppercase }
+#screens > * { display: flex; align-items: center; margin-bottom: -1px; border-bottom: 2px solid transparent; padding: 4px 0 0 .2em; color: var(--ink); text-decoration: none; white-space: nowrap }
+#screens > a:hover { border-color: var(--line) }
+#screens > .on, #screens > .on:hover { border-color: currentColor }
 .icon { display: none; width: 44px; height: 44px; padding: 10px; border: 0; background: none; cursor: pointer }
 .bar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round }
 
@@ -76,8 +84,8 @@ header { border-bottom: 1px solid var(--rule) }
 .word p { margin-top: 3px }
 .tag.is-awarded { background: #dfe9f5; color: #174a80 }
 .tag.is-partly { background: #eef4fb; border-color: #8db1d8; color: #174a80 }
-.tag.is-none, .tag.is-checking { background: #fff; border-color: #8390a5; color: #3a4a66 }
-.tag.is-checking { border-style: dashed }
+.tag.is-none, .tag.is-possible { background: #fff; border-color: #8390a5; color: #3a4a66 }
+.tag.is-possible { border-style: dashed }
 .tag.is-program, .tag.is-report { background: #eceff3; color: #3a4a66 }
 .tip { position: fixed; z-index: 6; pointer-events: none; max-width: min(340px, calc(100vw - 16px)); padding: 7px 12px 8px; border-radius: 7px; background: var(--ink); color: #fff; font-size: 14px; line-height: 1.4 }
 .tip b, .tip span { display: block }
@@ -102,7 +110,7 @@ figcaption i { margin-right: 9px; border-radius: 2px; vertical-align: -1px }
 .quiet { background: #f3efe6 } .s1 { background: #e3ecf6 } .s2 { background: #b9d1ea } .s3 { background: #7daad8 } .s4 { background: #3a78bb } .s5 { background: #143f70 }
 section + section, .note + section { margin-top: 34px }
 .scale + .flows, .top + .stats { margin-top: 26px }
-.soft { background: var(--soft) } .economic { background: var(--economic) } .gone { background: #fff; border: 1.5px dashed var(--field) }
+.soft { background: var(--soft) } .cash { background: repeating-linear-gradient(135deg, var(--soft) 0 2px, #fff 2px 5px); border: 1px solid var(--soft) } .economic { background: var(--economic) } .gone { background: #fff; border: 1.5px dashed var(--field) }
 /* three measures, three years: this year in full color */
 .flows .three { gap: 26px 44px; margin-top: 14px }
 .flows .three p b { display: block; font-size: 40px; line-height: 1.15; letter-spacing: -.8px } .flows .three p span { color: var(--muted) }
@@ -142,6 +150,7 @@ summary::after { content: ""; display: inline-block; width: 7px; height: 7px; ma
 .lead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-top: 16px; font-size: 21px }
 .lead b { font-size: 52px; line-height: 1.1; letter-spacing: -1.2px }
 .then, .where { margin-top: 8px; color: var(--muted); font-size: 18px }
+.then, .note { text-wrap: pretty }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; margin-top: 36px }
 .two section { margin-top: 0 }
 .two + section, .three + section { margin-top: 36px }
@@ -234,7 +243,7 @@ thead th { color: var(--muted) }
 .pairs .track span { height: 14px } .pairs .track span + span { height: 7px; margin-top: 2px }
 .ticked .track { height: 20px; padding-top: 3px }
 .ticked .track i { position: absolute; top: 0; width: 3px; height: 20px; margin-left: -1px; border-radius: 1px; background: var(--ink); box-shadow: 0 0 0 1.5px #fff }
-.fa-places .track i { box-shadow: none }       /* its outline hid the end of a bar that just reached the mark */
+.in-two { display: flex } .in-two .soft { border-radius: 0 } .fa-places .in-two span + span { height: 14px; margin: 0 } .fa-places .track i { box-shadow: none }       /* its outline hid the end of a bar that just reached the mark */
 .wide-names li { grid-template-columns: 340px minmax(0, 1fr) 82px }
 .pairs.yearly li { grid-template-columns: 340px minmax(0, 1fr) 82px 104px } .yearly .track i { background: var(--economic) } .key .appropriated { background: var(--economic) }
 .own li > p { grid-column: 1 / -1; color: var(--muted); font-size: 14px; line-height: 1.35 }
@@ -358,7 +367,7 @@ dt { margin-top: 13px; font-weight: 600 } dd { color: var(--muted) }
 .bridge { max-width: 900px; margin: 12px 0 6px } .bridge li { display: grid; grid-template-columns: 372px minmax(0, 1fr) 82px; align-items: center; padding: 6px 0 }
 .bridge .name { padding-right: 20px } .bridge .name small { display: block; line-height: 1.35 } .bridge b { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
 .bridge .track { position: relative; height: 17px } .bridge .track span { position: absolute; top: 0; border-radius: 3px }
-.labeled { margin-top: 8px } .labeled th small { display: block }
+.labeled { margin-top: 8px } .labeled th small { display: block } .labeled tbody th { text-wrap: balance }
 .departures { margin-top: 10px } .departures table { width: 100%; table-layout: fixed } .departures th, .departures td { vertical-align: top } .departures thead th:first-child { width: 17% } .departures tbody th { font-weight: 600 }
 .covers + .fa-gov { padding-top: 34px; padding-bottom: 44px } .fa-gov > p, .fa-gov details > .note { max-width: 78ch } .fa-gov > p:not(.note) { margin-top: 8px }
 .fa-years { max-width: 640px } .fa-years li { grid-template-columns: 104px minmax(0, 1fr) 82px } .fa-places { max-width: 860px } .fa-places li { grid-template-columns: 300px minmax(0, 1fr) 82px 82px }
@@ -385,7 +394,16 @@ footer p + p { margin-top: 4px } footer a { overflow-wrap: anywhere }
 
 @media (max-width: 900px) {
   .two { gap: 36px } .bars li { grid-template-columns: 168px minmax(0, 1fr) 78px }
-  .scale { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px } h1 { font-size: 34px } .bar { gap: 18px } #screens { gap: 18px }
+  .scale { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px } h1 { font-size: 34px }
+}
+@media (max-width: 1100px) {        /* a tablet: the screens' names take a row of their own */
+  .bar { flex-wrap: wrap; min-height: 0; padding-top: 10px; reading-flow: flex-visual }
+  .tnfa img { height: 52px }
+  #screens { order: 1; flex-basis: 100%; gap: 30px; height: 44px; margin-right: 0; font-size: 15px }
+  .views > div { overflow-x: auto; scrollbar-width: none } .views > div::-webkit-scrollbar { display: none }
+}
+@media (min-width: 761px) {         /* with larger text, the bar takes more lines */
+  .bar { flex-wrap: wrap } #search { flex: 1 1 150px; max-width: 270px } #screens { flex-wrap: wrap; height: auto; min-height: 44px }
 }
 @media (max-width: 900px) {
   .pairs.yearly li { grid-template-columns: 240px minmax(0, 1fr) 78px 100px } .reasons li { grid-template-columns: 13px 190px 66px minmax(0, 1fr) } .flows .three { gap: 26px 28px } .flows .bars.by-year li { grid-template-columns: 84px minmax(0, 1fr) 58px }
@@ -393,7 +411,6 @@ footer p + p { margin-top: 4px } footer a { overflow-wrap: anywhere }
   .moves li { grid-template-columns: 220px minmax(0, 1fr) 74px 78px } .lag li { grid-template-columns: 210px minmax(0, 1fr) 130px 76px }
   .flow { grid-template-columns: minmax(0, 250px) minmax(0, 1fr) minmax(0, 270px) } .three-up { columns: 2 } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .entry > summary, .heads { grid-template-columns: 100px minmax(0, 1fr) 122px 112px 174px } .opened { margin-left: 0 }
-  .views > div { overflow-x: auto; scrollbar-width: none } .views > div::-webkit-scrollbar { display: none }
 }
 @media (max-width: 760px) {
   .views > div { gap: 0 22px; padding: 0 20px } .views a { padding: 11px 0 }
@@ -418,16 +435,17 @@ footer p + p { margin-top: 4px } footer a { overflow-wrap: anywhere }
   .opened { grid-template-columns: minmax(0, 1fr) } .filters label { display: flex; flex: 1 1 100%; justify-content: space-between; align-items: center } .filters select { width: 68%; max-width: none; height: 44px }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 10px } .cards a { display: flex; align-items: baseline; gap: 12px; padding: 11px 16px } .cards b { flex: 0 0 96px; font-size: 21px }
   .bridge li, .fa-years li { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 14px; padding: 8px 0 } .bridge .name { padding: 0 } .bridge .track { height: 11px } .fa-places li { grid-template-columns: minmax(0, 1fr) auto auto }
-  .labeled tr { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 12px } .labeled.four tr { grid-template-columns: repeat(2, minmax(0, 1fr)) } .labeled.departures tr { grid-template-columns: minmax(0, 1fr) }
+  .labeled tr { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 12px } .labeled.four tr { grid-template-columns: repeat(2, minmax(0, 1fr)) } .labeled.departures tr { grid-template-columns: minmax(0, 1fr) } .fa-gov .labeled tr { grid-template-columns: repeat(auto-fit, minmax(5.5em, 1fr)) }
   .labeled tr > th { grid-column: 1 / -1 } .labeled tr > td, .labeled tr > td.n:last-child { grid-area: auto; color: var(--ink); font-size: 15px; text-align: left } .labeled td::before { content: attr(data-h); display: block; color: var(--muted); font-size: 13px }
   .labeled.departures td::before { display: inline; content: attr(data-h) ": "; font-size: 15px }
   .sources li { grid-template-columns: minmax(0, 1fr) } .sources small { grid-column: 1 } .adds li { grid-template-columns: 96px minmax(0, 1fr) auto } .dated li { grid-template-columns: 102px minmax(0, 1fr) auto }
   .wrap, .bar { padding-left: 20px; padding-right: 20px }
   h1 { font-size: 30px }
-  .bar { flex-wrap: wrap; gap: 0; min-height: 60px }
-  .brand { margin-right: auto }
+  .bar { padding-top: 10px; padding-bottom: 10px }
+  .tnfa { margin-right: 21px } .tnfa::after { right: -11px } .tnfa img { height: 40px }
+  .brand { gap: 6px; min-height: 44px; margin-right: auto; font-size: 20px } .brand img { width: 22px; height: 22px }
   .icon { display: block } .icon.menu { margin-right: -10px }
-  #screens { display: none; order: 9; flex-basis: 100%; flex-direction: column; gap: 0; padding-bottom: 12px }
+  #screens { display: none; order: 9; flex-direction: column; gap: 0; height: auto; padding-top: 8px }
   .menu[aria-expanded=true] ~ #screens { display: flex }
   #screens > * { min-height: 44px; margin: 0; padding: 0 0 0 12px; border: 0; border-left: 3px solid transparent }
   #search { display: none; position: fixed; inset: 0; z-index: 7; overflow: auto; margin: 0; padding: 12px 20px 24px; background: #fff }
@@ -464,4 +482,15 @@ footer p + p { margin-top: 4px } footer a { overflow-wrap: anywhere }
 }
 @media (max-width: 340px) { .dated li { grid-template-columns: minmax(0, 1fr) auto } .dated time { grid-column: 1 / -1 } }
 @media (scripting: none) { .tabs, .chips, .switch { display: none } .lens[hidden] { display: block !important } .lens h3.vh { position: static; width: auto; height: auto; margin: 22px 0 0; clip-path: none } [role=tabpanel][hidden] { display: block !important } .filtered main { visibility: visible } .no-script { display: block; margin-top: 18px } .icon, #search { display: none } #screens { display: flex } }
-@media (forced-colors: active) { i, .track span, .segments span, .parts span, .split span, .plot span, .ribbons, .map, .lanes { forced-color-adjust: none } }
+@media (forced-colors: active) {      /* the reader's own colors, where a transparent line shows too: the logo keeps its white ground, and only the current screen has a line */
+  .tnfa img, .brand img { forced-color-adjust: none; background: #fff; outline: 4px solid #fff }
+  #screens > :not(.on) { border-width: 0; padding-bottom: 2px }
+}
+@media (forced-colors: active) and (max-width: 760px) { #screens > :not(.on) { padding: 0 0 0 15px } }
+@media print {      /* the charts are drawn with background colors, which browsers leave off paper; the squares are all there at once; and there is nothing to press */
+  :root { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .zoom g { transform: none; animation: none }
+  .skip, .icon, #search, #screens, .views { display: none !important }
+}
+@media print and (max-width: 1100px) { .bar { padding-bottom: 10px } }
+@media (forced-colors: active) { .fa-places .track i, .key .mark { background: CanvasText } i, .track span, .segments span, .parts span, .split span, .plot span, .ribbons, .map, .lanes { forced-color-adjust: none } }

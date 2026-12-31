@@ -16,7 +16,7 @@
   const opened = award => {
     const page = find("#opened").content.cloneNode(true), { record, reported, older, agree } = award;
     const has = { record, reported: reported && !older && !agree, older: reported && older, norecord: !record, two: record && reported && !older && !agree, government: award.with_government, unnamed: award.unnamed, usaid: award.signed_by_usaid, ended: award.ended, dates: award.dates, numbers: award.numbers, elsewhere: award.elsewhere,
-                  agree, differs: award.differs, account: award.account, others: award.others, below: award.below, silent: award.silent, moved: award.recorded, unsure: award.unsure, renumbered: award.renumbered, stops: award.stops, entries: award.entries.length, changes: award.changes.length, cancels: award.cancels };
+                  agree, differs: award.differs, account: award.account, others: award.others, below: award.below, silent: award.silent, moved: award.recorded, lasts: !award.stays, stays: award.stays, unsure: award.unsure, renumbered: award.renumbered, stops: award.stops, entries: award.entries.length, changes: award.changes.length, cancels: award.cancels };
     for (const e of page.querySelectorAll("[data-if]")) if (!has[e.dataset.if]) e.remove();
     for (const e of page.querySelectorAll("[data-text]")) e.textContent = value(award, e.dataset.text);
     for (const e of page.querySelectorAll("[data-amount]")) {

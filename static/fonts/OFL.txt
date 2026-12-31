@@ -4,7 +4,10 @@ Newsreader
 Inter
   Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
-Both are cut down to the characters and weights the pages use. This Font Software is licensed under the SIL Open Font
+Libertinus Serif Display
+  Copyright 2025 The Libertinus Serif Display Project Authors (https://github.com/googlefonts/libertinus)
+
+All three are cut down to the characters and weights the pages use. This Font Software is licensed under the SIL Open Font
 License, Version 1.1. This license is copied below, and is also available with a FAQ at: https://openfontlicense.org
 
 -----------------------------------------------------------

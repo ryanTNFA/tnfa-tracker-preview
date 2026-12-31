@@ -19,7 +19,8 @@ const tracker = (() => {
   const plain = text => text.toLowerCase().replace(/[’']/g, "").normalize("NFKD").replace(/\p{M}/gu, "")
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
-  // A definition opens beside its word. The browser opens and closes it (popover); this says where, and reads it out.
+  // A definition opens under its word, or above it if there is more room. On a small screen with room for neither, it covers the word and ends at
+  // the bottom of the screen. The browser opens and closes it (popover); this says where, and reads it out.
   let word = null;
   document.addEventListener("click", e => { word = e.target.closest("[popovertarget]") || word; }, true);
   for (const note of document.querySelectorAll(".word")) {
@@ -33,10 +34,12 @@ const tracker = (() => {
       const above = at.bottom + tall > page.clientHeight && at.top > tall;
       Object.assign(note.style, {
         position: "absolute", margin: 0, right: "auto", left: `${left + scrollX}px`,
-        top: above ? "auto" : `${at.bottom + scrollY + 8}px`, bottom: above ? `${page.clientHeight - at.top - scrollY + 8}px` : "auto",
+        top: above ? "auto" : `${Math.max(8, Math.min(at.bottom + 8, page.clientHeight - tall + 8)) + scrollY}px`, bottom: above ? `${page.clientHeight - at.top - scrollY + 8}px` : "auto",
       });
     });
     note.addEventListener("toggle", e => { if (e.newState === "open") note.focus({ preventScroll: true }); });
+    // with Tab the reader goes on: it closes, or it would hide what comes next
+    note.addEventListener("focusout", e => { if (e.relatedTarget && !note.contains(e.relatedTarget)) note.hidePopover(); });
   }
 
   // What a piece of a chart stands for: on hover, on a touch, or when the keyboard reaches it. The page holds the same words
@@ -153,7 +156,7 @@ const tracker = (() => {
   const screen = open => {               // on a phone, search takes the whole screen
     page.classList.toggle("searching", open);
     opener.setAttribute("aria-expanded", open);
-    for (const e of document.querySelectorAll("main, footer, nav, .brand, .icon, .preview")) e.inert = open;
+    for (const e of document.querySelectorAll("main, footer, nav, .tnfa, .brand, .icon, .preview")) e.inert = open;
     if (open) box.focus(); else { box.value = ""; shut(); opener.focus(); }
   };
   box.addEventListener("focus", () => { known().catch(() => {}); if (box.value) look(); });

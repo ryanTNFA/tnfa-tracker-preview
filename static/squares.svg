@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- Tracker motif, 30 December 2026: sixteen squares, three of them orange. A motif for the tracker's bar, not a logo. -->
+  <path fill="#1c3453" d="M3 3h48v48h-48zM65 3h48v48h-48zM3 65h48v48h-48zM65 65h48v48h-48zM127 65h48v48h-48zM3 127h48v48h-48zM65 127h48v48h-48zM127 127h48v48h-48zM189 127h48v48h-48zM3 189h48v48h-48zM65 189h48v48h-48zM127 189h48v48h-48zM189 189h48v48h-48z"/>
+  <path fill="#e37927" d="M127 3h48v48h-48zM189 3h48v48h-48zM189 65h48v48h-48z"/>
+</svg>
