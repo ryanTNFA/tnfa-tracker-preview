@@ -121,7 +121,7 @@
     find("#order").textContent = order.value || "newest";
     named();
     one.hidden = !partner;
-    find("span", one).textContent = `Awards to ${names.partners[at.partner]?.[1] ?? "a partner not on this list"} only.`;
+    find("span", one).textContent = at.partner < 0 ? "Awards to a partner not on this list only." : "Awards to this partner only.";
     rows.replaceChildren();
     drawn = year = 0;
     draw();
