@@ -250,7 +250,7 @@ thead th { color: var(--muted) }
 .accounts.years li { grid-template-columns: 170px minmax(0, 1fr) 82px 104px } .accounts.last-year li { grid-template-columns: 170px minmax(0, 1fr) 82px 136px } .accounts small { text-align: right; font-variant-numeric: tabular-nums } .last-year .name time { white-space: normal }
 .study section > p:not(.then) { max-width: 84ch } .study section > p { margin-top: 8px } .study h3 { margin-top: 20px } .study .key { margin-top: 12px }
 .moves li { display: grid; grid-template-columns: 340px minmax(0, 1fr) 78px 82px; align-items: center; padding: 7px 0 }
-.moves + h3 { margin-top: 18px } .key + h3 { margin-top: 16px }
+.moves ~ h3 { margin-top: 18px } .key + h3 { margin-top: 16px }
 .span { position: relative; height: 16px; margin: 0 9px }
 .span::before { content: ""; position: absolute; top: 7px; left: var(--from); width: calc(var(--to) - var(--from)); height: 2px; background: var(--line) }
 .span i { position: absolute; top: 1px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; box-shadow: 0 0 0 2px #fff }
